@@ -75,6 +75,7 @@ code{font:13px Consolas,"Courier New",monospace;background:#F3F0EE;padding:1px 4
 .bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
 .check{list-style:none;padding:0;margin:10px 0}
 .check li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.check li>.st{align-self:start;justify-self:start}
 .copy{position:relative}
 .copy pre{white-space:pre-wrap;background:#fff;border:1px solid var(--ln);border-radius:6px;padding:14px;font:14px/1.5 Consolas,"Courier New",monospace;margin:8px 0}
 .btn{font:13px Arial,sans-serif;font-weight:700;border:1px solid var(--red);color:var(--red);background:#fff;border-radius:4px;padding:6px 12px;min-height:34px;cursor:pointer}
@@ -85,7 +86,7 @@ footer{margin:48px 0 32px;padding-top:14px;border-top:1px solid var(--ln);font-s
 @media(max-width:520px){.bl{border-left:0;padding-left:0;font-size:14px}}
 @media(max-width:700px){.flow{grid-template-columns:minmax(0,1fr)}.check li{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7em minmax(0,1fr) 3.5em}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--ink2);font-size:12px;font-weight:700}.stack td:empty{display:none}}
-@media print{.nav,.btn{display:none}h2{break-after:avoid}}
+@media print{.nav,.btn,#cpm{display:none}h2,h3{break-after:avoid}p,li{max-width:none}.lede{max-width:none}.card,.bands,tr,.url,.flow div,.ctrl,.steps>li>.sl{break-inside:avoid}#ref{break-before:page}#F,#Y{break-inside:avoid}.wrap{max-width:none;padding:0}.top .in{padding-left:0;padding-right:0}body{font-size:13px}.top,.st,.sl,.bd,.p,th,.card,.ctrl div{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .steps{list-style:none;padding:0;margin:14px 0}
 .steps>li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--ln);scroll-margin-top:16px}
 .steps>li:last-child{border-bottom:0}
@@ -122,7 +123,7 @@ footer{margin:48px 0 32px;padding-top:14px;border-top:1px solid var(--ln);font-s
 <p class="sample">Status labels: <span class="st s-gate">HARD GATE</span> stops the send if it fails · <span class="st s-rec">RECOMMENDATION</span> our proposed standard · <span class="st s-val">NEEDS VALIDATION</span> confirm with the owner before treating as policy · <span class="st s-src">SOURCE-REPORTED</span> confirmed by an outside reference.</p>
 
 <nav class="nav" aria-label="Sections">
- <a href="#purpose">1 Purpose</a><a href="#prereq">2 Prerequisites</a><a href="#map">3 Process map</a><a href="#plan">A–D Plan</a><a href="#tag">E–K Name and tag</a><a href="#build">L–O Build</a><a href="#qa">P–U QA</a><a href="#send">V–W Proof and send</a><a href="#measure">X–Z Measure</a><a href="#ref">Reference</a><a href="#trouble">Troubleshooting</a><a href="#glossary">Glossary</a>
+ <a href="#purpose">1 Purpose</a><a href="#prereq">2 Prerequisites</a><a href="#map">3 Process map</a><a href="#plan">A–D Plan</a><a href="#tag">E–K Name and tag</a><a href="#build">L–O Build</a><a href="#qa">P–U QA</a><a href="#send">V–W Proof and send</a><a href="#measure">X–Z Measure</a><a href="#ref">Reference</a><a href="#trouble">Troubleshooting</a><a href="#glossary">Glossary</a><a href="crm-ops-studio-complete-guide.pdf" download>Download PDF</a>
 </nav>
 
 <h2 id="purpose">1 Purpose</h2>
