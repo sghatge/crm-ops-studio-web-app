@@ -123,6 +123,10 @@ a.btn{color:var(--ink)}
 .chip{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--acbg);color:#9a3412;border:1px solid #fed7aa;border-radius:4px;padding:1px 6px}
 .chk-l{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--ink);margin:0;cursor:pointer}
 .chk-l input{width:16px;height:16px}
+.appr{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;border:1px solid var(--grnln);color:var(--grn);background:var(--grnbg);white-space:nowrap}
+.segt td{vertical-align:middle}.segt code{font-weight:700}
+.segadd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.6fr) auto;gap:8px;align-items:end;margin-top:10px}
+@media(max-width:640px){.segadd{grid-template-columns:minmax(0,1fr)}}
 .sample{font-size:12px;color:var(--mut);margin:0 0 10px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -223,16 +227,30 @@ a.btn{color:var(--ink)}
      </div>
      <div class="f"><label for="n-desc">Campaign name / descriptor</label><input type="text" id="n-desc" autocomplete="off"></div>
      <div class="row">
-      <div class="f"><label for="n-seg">Segment</label><input type="text" id="n-seg" autocomplete="off" placeholder="optional"></div>
+      <div class="f"><label for="n-seg">Segment code</label><select id="n-seg"></select></div>
       <div class="f"><label for="n-ver">Version / variant</label><input type="text" id="n-ver" autocomplete="off" placeholder="v1, A, B"></div>
      </div>
      <div class="row">
       <div class="f"><label for="n-sep">Separator</label><select id="n-sep"><option value="_">Underscore _</option><option value="-">Hyphen -</option></select></div>
       <div class="f"><label for="n-case">Case</label><select id="n-case"><option value="mixed">CODES upper, name lower</option><option value="lower">all lower</option><option value="upper">ALL UPPER</option></select></div>
      </div>
+     <label class="chk-l" style="margin:2px 0 10px"><input type="checkbox" id="n-segterm" checked> Put the segment code in utm_term and keep it out of utm_campaign</label>
      <label>Generated campaign name</label>
      <div class="out"><div class="outv big" id="n-out"></div><button class="btn" id="n-copy">Copy</button></div>
      <ul class="notes" id="n-notes"></ul>
+    </div>
+   </div>
+   <div class="card">
+    <div class="ch"><h3>Segment code dictionary</h3><span class="muted sm" id="sd-n"></span><div class="sp"><button class="btn sm2" id="sd-csv">Copy CSV</button> <button class="btn sm2 x" id="sd-reset">Reset to approved list</button></div></div>
+    <div class="cb">
+     <div class="scroll"><table class="stack segt"><thead><tr><th>Code</th><th>Audience</th><th>Selection rule</th><th>Status</th><th></th></tr></thead><tbody id="sd"></tbody></table></div>
+     <div class="segadd">
+      <div class="f" style="margin:0"><label for="sd-code">New code</label><input type="text" id="sd-code" autocomplete="off" placeholder="e.g. CARWASH-SUB"></div>
+      <div class="f" style="margin:0"><label for="sd-aud">Audience</label><input type="text" id="sd-aud" autocomplete="off" placeholder="Car wash subscribers"></div>
+      <div class="f" style="margin:0"><label for="sd-rule">Selection rule</label><input type="text" id="sd-rule" autocomplete="off" placeholder="Active car wash plan"></div>
+      <button class="btn pr" id="sd-add">Add</button>
+     </div>
+     <p class="muted sm" style="margin:8px 0 0">Codes are uppercase in campaign names and lowercase in utm_term. The QA checker flags any utm_term that is not on this list.</p>
     </div>
    </div>
    <div class="card">
@@ -290,7 +308,16 @@ a.btn{color:var(--ink)}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const K={draft:'crmops.draft.v3',qh:'crmops.qa.history.v1',uh:'crmops.utm.history.v1'};
+const K={draft:'crmops.draft.v3',qh:'crmops.qa.history.v1',uh:'crmops.utm.history.v1',seg:'crmops.segdict.v1'};
+const SEG_APPROVED=[
+ {code:'IC-ACT',aud:'Active loyalty members',rule:'Visited in the last 30 days'},
+ {code:'IC-LAP90',aud:'Lapsed loyalty members',rule:'No visit in 90 days or more'},
+ {code:'APP-NEW',aud:'New app users',rule:'Installed the app in the last 14 days'},
+ {code:'FUEL-HV',aud:'High-value fuel customers',rule:'Top 20% of fuel spend, last 6 months'},
+ {code:'AGE21-NIC',aud:'Age-verified nicotine buyers',rule:'21+ verified and opted in to nicotine offers (US)'},
+ {code:'ALL',aud:'Whole opted-in base',rule:'No segmentation'}].map(x=>({...x,status:'Approved'}));
+const segDict=()=>LS.get(K.seg,null)||SEG_APPROVED;
+const segFind=c=>{c=String(c||'').trim().toUpperCase().replace(/_/g,'-');return c?segDict().find(x=>x.code===c):null};
 const len=s=>[...String(s||'')].length;
 const short=(u,n=90)=>u.length>n?u.slice(0,n-1)+'…':u;
 const pad=n=>String(n).padStart(2,'0');
@@ -467,6 +494,9 @@ function analyze(v){
   const camps=[...new Set(web.map(l=>l.utm.has.utm_campaign).filter(Boolean))];
   if(camps.length>1)ui.push(['warn','Links use '+camps.length+' different utm_campaign values: '+camps.map(c=>'<code>'+esc(c)+'</code>').join(' ')]);
   if(!noUtm.length&&!web.some(l=>l.utm.issues.length))ui.push(['pass','All '+web.length+' trackable links carry clean utm_source, utm_medium and utm_campaign']);}
+ const terms=[...new Set(web.map(l=>l.utm.has.utm_term).filter(Boolean))];
+ terms.forEach(t=>{if(/<%|\{\{|%[A-Za-z]/.test(t))ui.push(['info','utm_term is filled per recipient: <code>'+esc(t)+'</code>. Check one proof per segment']);
+  else{const sg=segFind(t);ui.push(sg?['pass','Segment code <code>'+esc(t)+'</code> is approved: '+esc(sg.aud)]:['warn','utm_term <code>'+esc(t)+'</code> is not an approved segment code. Add it to the dictionary in tab 2 or correct it'])}});
  S('UTM parameters',ui);
  // 6 compliance
  const ci=[];let compBad=false;const plain=stripTags(body),ca=v.mkt==='CA';
@@ -665,19 +695,22 @@ function buildName(){
  const part=(v,code)=>{let s=deacc(v).trim().replace(/[^A-Za-z0-9]+/g,inner).replace(/^[-_]+|[-_]+$/g,'');if(!s)return'';return cs==='upper'?s.toUpperCase():cs==='lower'?s.toLowerCase():code?s.toUpperCase():s.toLowerCase()};
  const d=g('date'),f=g('dfmt');let ds='';
  if(d&&f!=='none'){const[y,m,dd]=d.split('-');ds=f==='ymd'?y+m+dd:f==='y-m-d'?y+'-'+m+'-'+dd:f==='ymd6'?y.slice(2)+m+dd:y+m}
- const parts=[ds,part(g('mkt'),1),part(g('brand'),1),part(g('ch'),1),part(g('type'),1),part(g('desc')),part(g('seg')),part(g('ver'))].filter(Boolean);
- const name=parts.join(sep);const notes=[];
+ const pre=[ds,part(g('mkt'),1),part(g('brand'),1),part(g('ch'),1),part(g('type'),1),part(g('desc'))],sg=part(g('seg'),1),post=[part(g('ver'))];
+ const name=[...pre,sg,...post].filter(Boolean).join(sep),nameNoSeg=[...pre,...post].filter(Boolean).join(sep);const notes=[];
+ const sv=g('seg');if(sv){const d=segFind(sv);notes.push(d?['pass','Segment '+d.code+' is approved: '+d.aud]:['warn','Segment "'+sv+'" is not in the approved dictionary'])}
  if(!g('desc').trim())notes.push(['warn','Add a campaign descriptor, e.g. "winter sale"']);
  if(!g('mkt').trim())notes.push(['warn','Market code is empty']);
  if(/[^A-Za-z0-9 ]/.test(deacc(g('desc')))||/[\u0300-\u036f]/.test(g('desc').normalize('NFD')))notes.push(['info','Special characters and accents in the descriptor were replaced']);
  if(name.length>80)notes.push(['warn','Name is '+name.length+' characters; many tools truncate past 80']);
  else if(name)notes.push(['pass',name.length+' characters, no spaces or special characters']);
- return {name,notes};
+ return {name,nameNoSeg,seg:sv,notes};
 }
 const cleanV=s=>deacc(s).trim().toLowerCase().replace(/\s+/g,'_').replace(/[^a-z0-9_.\-]/g,'').replace(/_+/g,'_').replace(/^[_.\-]+|[_.\-]+$/g,'');
-function utmParams(nameOut){
- const auto=$('#u-clean').checked,notes=[],p=[];
- if($('#u-sync').checked){$('#u-camp').value=nameOut;}
+function utmParams(n){
+ const auto=$('#u-clean').checked,notes=[],p=[],st=$('#n-segterm').checked;
+ if($('#u-sync').checked){$('#u-camp').value=st?n.nameNoSeg:n.name;}
+ if(st){$('#u-term').value=(n.seg||'').toLowerCase();}
+ $('#u-term').readOnly=st;$('#u-term').placeholder=st?'set from segment code':'optional';
  $('#u-camp').readOnly=$('#u-sync').checked;
  for(const[k,id,req]of[['utm_source','src',1],['utm_medium','med',1],['utm_campaign','camp',1],['utm_content','cont',0],['utm_term','term',0]]){
   const raw=$('#u-'+id).value;let v=raw.trim();
@@ -699,7 +732,7 @@ function tagUrl(base,p){
 function renderUTM(){
  const n=buildName();$('#n-out').textContent=n.name||'—';
  $('#n-notes').innerHTML=n.notes.map(x=>`<li>${PILL[x[0]]}<span>${esc(x[1])}</span></li>`).join('');
- const {p,notes}=utmParams(n.name);const base=$('#u-base').value.trim();
+ const {p,notes}=utmParams(n);const base=$('#u-base').value.trim();
  if(!base)notes.unshift(['fail','Destination URL is required']);
  else{if(/^http:\/\//i.test(base))notes.unshift(['warn','Destination uses http; switch to https']);
   else if(!/^https:\/\//i.test(base))notes.unshift(['info','https:// was added to the destination']);
@@ -723,8 +756,22 @@ let curU={};let ut;
 function uChanged(){clearTimeout(ut);ut=setTimeout(()=>{curU=renderUTM();saveDraft()},120)}
 for(const k of NF)['input','change'].forEach(ev=>$('#n-'+k).addEventListener(ev,uChanged));
 for(const k of UF)$('#u-'+k).addEventListener('input',uChanged);
-['u-clean','u-sync','b-in'].forEach(id=>$('#'+id).addEventListener('input',uChanged));
-['u-clean','u-sync'].forEach(id=>$('#'+id).addEventListener('change',uChanged));
+['u-clean','u-sync','b-in','n-segterm'].forEach(id=>$('#'+id).addEventListener('input',uChanged));
+['u-clean','u-sync','n-segterm'].forEach(id=>$('#'+id).addEventListener('change',uChanged));
+function segOpts(keep){const sel=$('#n-seg'),v=keep!=null?keep:sel.value,d=segDict();
+ sel.innerHTML='<option value="">No segment</option>'+d.map(x=>`<option value="${esc(x.code)}">${esc(x.code)} · ${esc(x.aud)}</option>`).join('')+(v&&!d.some(x=>x.code===v)?`<option value="${esc(v)}">${esc(v)} (not in dictionary)</option>`:'');sel.value=v}
+function segTable(){const d=segDict();$('#sd-n').textContent=d.length+' approved';
+ $('#sd').innerHTML=d.map(x=>`<tr><td><code>${esc(x.code)}</code></td><td>${esc(x.aud)}</td><td>${esc(x.rule)}</td><td><span class="appr">${esc(x.status)}</span></td><td style="white-space:nowrap"><button class="btn sm2" data-use="${esc(x.code)}">Use</button> <button class="btn sm2 x" data-sdel="${esc(x.code)}" aria-label="Remove ${esc(x.code)}">✕</button></td></tr>`).join('')||'<tr><td colspan="5" class="muted">No codes. Reset to the approved list or add one.</td></tr>'}
+$('#sd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.use){segOpts();$('#n-seg').value=b.dataset.use;uChanged();toast('Segment '+b.dataset.use+' selected')}
+ if(b.dataset.sdel){LS.set(K.seg,segDict().filter(x=>x.code!==b.dataset.sdel));segOpts();segTable();uChanged()}});
+$('#sd-add').addEventListener('click',()=>{const code=deacc($('#sd-code').value).trim().toUpperCase().replace(/[\s_]+/g,'-').replace(/[^A-Z0-9-]/g,'').replace(/^-+|-+$/g,''),aud=$('#sd-aud').value.trim(),rule=$('#sd-rule').value.trim();
+ if(!code){toast('Enter a code');return}if(!aud){toast('Describe the audience');return}
+ const d=segDict();if(d.some(x=>x.code===code)){toast(code+' is already in the dictionary');return}
+ d.push({code,aud,rule:rule||'—',status:'Approved'});LS.set(K.seg,d);['sd-code','sd-aud','sd-rule'].forEach(i=>$('#'+i).value='');segOpts();segTable();toast(code+' added');renderQA()});
+let armS=0;$('#sd-reset').addEventListener('click',e=>{if(!armS){armS=1;e.target.textContent='Click again to confirm';setTimeout(()=>{armS=0;e.target.textContent='Reset to approved list'},2500);return}
+ armS=0;e.target.textContent='Reset to approved list';localStorage.removeItem(K.seg);segOpts();segTable();uChanged();renderQA();toast('Approved list restored')});
+$('#sd-csv').addEventListener('click',()=>copy(['code,audience,selection_rule,status',...segDict().map(x=>[x.code,x.aud,x.rule,x.status].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))].join('\n')));
 $('#n-ch').addEventListener('change',()=>{const m={EML:'email',SMS:'sms',PSH:'push',WA:'whatsapp'}[$('#n-ch').value];$('#u-med').value=m;uChanged()});
 $('#n-copy').addEventListener('click',()=>{const n=buildName().name;if(n)copy(n)});
 $('#u-copy').addEventListener('click',()=>{curU=renderUTM();if(curU.url)copy(curU.url);else toast('Enter a destination URL first')});
@@ -732,8 +779,8 @@ $('#b-copy').addEventListener('click',()=>{const v=$('#b-out').value;if(v)copy(v
 $('#u-open').addEventListener('click',e=>{if($('#u-open').getAttribute('aria-disabled'))e.preventDefault()});
 $('#u-qa').addEventListener('click',()=>{curU=renderUTM();$('#q-name').value=curU.name;if(curU.url)$('#q-lp').value=curU.url;
  $('#q-ch').value={EML:'Email',SMS:'SMS',PSH:'Push',WA:'WhatsApp'}[$('#n-ch').value];showTab('qa');renderQA();saveDraft();toast('Name and URL sent to QA checker')});
-const getU=()=>({n:Object.fromEntries(NF.map(k=>[k,$('#n-'+k).value])),u:Object.fromEntries(UF.map(k=>[k,$('#u-'+k).value])),clean:$('#u-clean').checked,sync:$('#u-sync').checked});
-function setU(s){if(!s)return;for(const k of NF)if(s.n&&s.n[k]!=null)$('#n-'+k).value=s.n[k];for(const k of UF)if(s.u&&s.u[k]!=null)$('#u-'+k).value=s.u[k];if(s.clean!=null)$('#u-clean').checked=s.clean;if(s.sync!=null)$('#u-sync').checked=s.sync;curU=renderUTM()}
+const getU=()=>({segterm:$('#n-segterm').checked,n:Object.fromEntries(NF.map(k=>[k,$('#n-'+k).value])),u:Object.fromEntries(UF.map(k=>[k,$('#u-'+k).value])),clean:$('#u-clean').checked,sync:$('#u-sync').checked});
+function setU(s){if(!s)return;segOpts(s.n&&s.n.seg!=null?String(s.n.seg):'');if(s.segterm!=null)$('#n-segterm').checked=s.segterm;for(const k of NF)if(s.n&&s.n[k]!=null)$('#n-'+k).value=s.n[k];for(const k of UF)if(s.u&&s.u[k]!=null)$('#u-'+k).value=s.u[k];if(s.clean!=null)$('#u-clean').checked=s.clean;if(s.sync!=null)$('#u-sync').checked=s.sync;curU=renderUTM()}
 function uHist(){const h=LS.get(K.uh,[]);$('#uh-n').textContent=h.length?h.length+' saved':'';
  $('#uh').innerHTML=h.length?h.map(e=>`<li><span class="hs b-g" style="width:auto;padding:3px 6px;font-size:11px">${esc(e.s.n.ch)}</span><div><div class="t">${esc(e.name||'(no name)')}</div><div class="s url" title="${esc(e.url)}">${esc(short(e.url,110))}</div><div class="s">${esc(fmtTs(e.ts))}</div></div><div class="acts"><button class="btn sm2" data-copy="${e.id}">Copy</button><button class="btn sm2" data-load="${e.id}">Load</button><button class="btn sm2 x" data-del="${e.id}" aria-label="Delete">✕</button></div></li>`).join(''):'<li class="empty" style="display:block">No saved links yet.</li>'}
 $('#u-save').addEventListener('click',()=>{curU=renderUTM();if(!curU.url){toast('Enter a destination URL first');return}const h=LS.get(K.uh,[]);h.unshift({id:Date.now().toString(36),ts:Date.now(),name:curU.name,url:curU.url,s:getU()});LS.set(K.uh,h.slice(0,50));uHist();toast('Saved to history')});
@@ -745,9 +792,9 @@ let armU=0;$('#uh-clear').addEventListener('click',e=>{if(!LS.get(K.uh,[]).lengt
 function saveDraft(){LS.set(K.draft,{q:qv(),u:getU()})}
 const dr=LS.get(K.draft,null);
 if(dr&&dr.q){for(const k of QF)if(dr.q[k]!=null)$('#q-'+k).value=dr.q[k]}else{for(const k of QF)$('#q-'+k).value=SAMPLE[k];$('#q-samplenote').hidden=false}
-setU(dr&&dr.u?dr.u:{n:{date:today(),dfmt:'ymd',mkt:'US',brand:'',ch:'EML',type:'PROMO',desc:'Weekend deals',seg:'',ver:'v1',sep:'_',case:'mixed'},u:{base:'https://www.circlek.com/inner-circle',src:'newsletter',med:'email',camp:'',cont:'hero_cta',term:''},clean:true,sync:true});
+setU(dr&&dr.u?dr.u:{n:{date:today(),dfmt:'ymd',mkt:'US',brand:'',ch:'EML',type:'PROMO',desc:'Weekend deals',seg:'',ver:'v1',sep:'_',case:'mixed'},u:{base:'https://www.circlek.com/inner-circle',src:'crm',med:'email',camp:'',cont:'hero_cta',term:''},clean:true,sync:true});
 if(!$('#n-date').value)$('#n-date').value=today();
-renderQA();curU=renderUTM();qHist();uHist();showTab(location.hash.slice(1));
+segTable();renderQA();curU=renderUTM();qHist();uHist();showTab(location.hash.slice(1));
 }
 </script>
 </body>
