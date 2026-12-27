@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circle K CRM Ops Studio</title>
+<meta name="claude:search" content="Circle K CRM Ops Studio for North America (US and Canada) is a browser-only toolkit for CRM campaign QA. The Campaign QA Checker scores an email, push, SMS or WhatsApp message out of 100 for CAN-SPAM and CASL footer compliance, nicotine and alcohol disclaimers, footnotes, offer dates, UTM tagging, personalization fallbacks, links and image alt text, understands Adobe Campaign proof HTML, and shows a fix list and live preview. The UTM and Naming Builder makes campaign names and tagged URLs. Red header, white cards, like a pre-send checklist.">
+<style>
+/* VOICE: compact ops tool, calm and exact, like an internal pre-send checklist
+   IDEA: a pre-flight QA sheet: score, deductions ledger, then line-item findings
+   PICTURE: the live score ring with its RAG badge and the deductions ledger beside it
+   COLOUR and TYPE: Circle K red header with an orange stripe, white cards on cool grey, one deep orange accent; red/amber/green only for status. System UI sans, 4 sizes
+   LAYOUT: two-panel workbench, inputs left, results right; stacks under 900px */
+:root{color-scheme:light;--hd:#da291c;--hd2:#b71f14;--bg:#f1f5f9;--card:#fff;--ln:#e2e8f0;--ln2:#cbd5e1;--ink:#0f172a;--mut:#64748b;--ac:#c2410c;--acbg:#fff7ed;
+--red:#b91c1c;--redbg:#fef2f2;--redln:#fecaca;--amb:#b45309;--ambbg:#fffbeb;--ambln:#fde68a;--grn:#15803d;--grnbg:#f0fdf4;--grnln:#bbf7d0;--inf:#475569;--infbg:#f8fafc}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--hd);color:#fff;position:sticky;top:0;z-index:5;border-bottom:3px solid #f58220}
+.tab:focus-visible{outline-color:#fff;outline-offset:-3px}
+.hbar{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:0 max(2vw,14px);min-height:52px;flex-wrap:wrap}
+.brand{font-weight:650;font-size:15px;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.brand i{width:24px;height:24px;border-radius:50%;background:#fff;color:var(--hd);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+nav{display:flex;gap:2px;align-self:stretch;overflow-x:auto}
+.tab{background:none;border:0;border-bottom:2px solid transparent;color:#fde2df;padding:0 14px;min-height:52px;cursor:pointer;white-space:nowrap;font-weight:550}
+.tab:hover{color:#fff;background:var(--hd2)}
+.tab[aria-selected=true]{color:#fff;border-bottom-color:#fff}
+.hnote{margin-left:auto;color:#fde2df;font-size:12px;white-space:nowrap}
+main{max-width:1440px;margin:0 auto;padding:16px max(2vw,14px) 40px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+.col{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:8px}
+.ch{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.ch h2,.ch h3{margin:0;font-size:14px;font-weight:650}
+.ch .sp{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.cb{padding:12px 14px}
+.muted{color:var(--mut)}.sm{font-size:12px}
+label{display:block;font-size:12px;font-weight:600;color:#334155;margin:0 0 4px}
+.f{margin-bottom:11px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+input[type=text],input[type=url],input[type=date],select,textarea{width:100%;border:1px solid var(--ln2);border-radius:6px;background:#fff;padding:7px 9px;min-height:36px;font-size:14px}
+textarea{resize:vertical;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#q-body{min-height:260px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px;border-color:var(--ac)}
+.cnt{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:3px;gap:8px}
+.cnt b{font-weight:600}
+.btn{border:1px solid var(--ln2);background:#fff;border-radius:6px;padding:6px 12px;min-height:34px;cursor:pointer;font-weight:550;font-size:13px;white-space:nowrap}
+.btn:hover{background:#f8fafc;border-color:#94a3b8}
+.btn.pr{background:var(--ac);border-color:var(--ac);color:#fff}.btn.pr:hover{background:#9a3412}
+.btn.sm2{padding:3px 8px;min-height:28px;font-size:12px}
+.btn.x{border-color:transparent;color:var(--mut)}.btn.x:hover{color:var(--red);background:var(--redbg)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+/* score */
+.sc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:16px}
+.ring{width:132px;height:132px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .n b{font-size:42px;line-height:1;font-weight:700;letter-spacing:-.02em;display:block}
+.ring .n span{font-size:12px;color:var(--mut)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:12px;border:1px solid}
+.b-g{color:var(--grn);background:var(--grnbg);border-color:var(--grnln)}
+.b-a{color:var(--amb);background:var(--ambbg);border-color:var(--ambln)}
+.b-r{color:var(--red);background:var(--redbg);border-color:var(--redln)}
+.verdict{font-size:18px;font-weight:650;margin:6px 0 4px;line-height:1.3}
+.tallies{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:6px 0 10px}
+.tallies span{display:flex;align-items:center;gap:5px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.d-f{background:var(--red)}.d-w{background:#f59e0b}.d-p{background:#22c55e}.d-i{background:#94a3b8}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+th{font-size:12px;font-weight:600;color:var(--mut);background:#f8fafc}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ded-hit td{background:var(--redbg)}
+.ded-hit .num{color:var(--red);font-weight:700}
+.ok{color:var(--grn);font-weight:600}
+.url{font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;word-break:break-all}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;border:1px solid;white-space:nowrap}
+.p-f{color:var(--red);background:var(--redbg);border-color:var(--redln)}
+.p-w{color:var(--amb);background:var(--ambbg);border-color:var(--ambln)}
+.p-p{color:var(--grn);background:var(--grnbg);border-color:var(--grnln)}
+.p-i{color:var(--inf);background:var(--infbg);border-color:var(--ln)}
+/* checks */
+details.chk{border-top:1px solid var(--ln)}
+details.chk:first-child{border-top:0}
+details.chk summary{display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;list-style:none;font-weight:600}
+details.chk summary::-webkit-details-marker{display:none}
+details.chk summary::before{content:"";width:6px;height:6px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);transition:transform .15s;flex:none;margin-right:2px}
+details.chk[open] summary::before{transform:rotate(45deg)}
+summary .sp{margin-left:auto;display:flex;gap:4px}
+.items{list-style:none;margin:0;padding:0 14px 10px 30px}
+.items li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;padding:5px 0;border-top:1px dashed var(--ln);font-size:13px}
+.items li:first-child{border-top:0}
+.items li>.pill,.notes .pill{align-self:start;justify-self:start;margin-top:1px}
+a.btn{color:var(--ink)}
+.items code,td code{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1f5f9;padding:0 4px;border-radius:3px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+.empty{padding:14px;color:var(--mut);font-size:13px}
+/* fix list + preview */
+.fix{margin:0;padding:10px 14px 12px 34px;font-size:13px}.fix li{padding:5px 0;border-top:1px dashed var(--ln)}.fix li:first-child{border-top:0}.fix b{font-weight:650}
+.fix.none{list-style:none;padding-left:14px;color:var(--grn);font-weight:600}
+.pvf{width:100%;height:540px;border:0;display:block;background:#fff;border-radius:0 0 8px 8px}
+.phone{margin:16px auto;max-width:360px;background:#e5e7eb;border-radius:20px;padding:16px 14px 22px}
+.bub{background:#fff;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;box-shadow:0 1px 2px rgba(15,23,42,.1);white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.wa{background:#dcf8c6}.bub .tt{font-weight:650;margin-bottom:2px}
+.bub .ap{font-size:11px;color:var(--mut);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.f[hidden]{display:none}
+/* history */
+.hist{list-style:none;margin:0;padding:0;max-height:330px;overflow:auto}
+.hist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 14px;border-top:1px solid var(--ln)}
+.hist li:first-child{border-top:0}
+.hist .t{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.hist .s{font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hs{width:40px;text-align:center;font-weight:700;border-radius:5px;padding:3px 0;border:1px solid;font-size:13px}
+/* builder */
+.out{display:flex;gap:8px;align-items:stretch}
+.outv{flex:1;border:1px solid var(--ln2);background:#f8fafc;border-radius:6px;padding:8px 10px;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;word-break:break-all;min-height:38px}
+.outv.big{font-size:14px;font-weight:600;color:#9a3412}
+.notes{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:12.5px}
+.notes li{display:flex;gap:8px;align-items:baseline}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--acbg);color:#9a3412;border:1px solid #fed7aa;border-radius:4px;padding:1px 6px}
+.chk-l{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--ink);margin:0;cursor:pointer}
+.chk-l input{width:16px;height:16px}
+.sample{font-size:12px;color:var(--mut);margin:0 0 10px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.hnote{display:none}}
+@media (max-width:600px){input[type=text],input[type=url],input[type=date],select,textarea{font-size:16px}.sc{grid-template-columns:minmax(0,1fr);justify-items:start}.ring{width:112px;height:112px}
+ table{font-size:12.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="hbar">
+  <div class="brand"><i>K</i>Circle K · CRM Ops Studio</div>
+  <nav role="tablist">
+    <button class="tab" role="tab" data-t="qa" id="t-qa">1. Campaign QA Checker</button>
+    <button class="tab" role="tab" data-t="utm" id="t-utm">2. UTM + Naming Builder</button>
+  </nav>
+  <div class="hnote">North America (US + Canada) · runs in your browser</div>
+</div></header>
+
+<main>
+<!-- ============ TAB 1 ============ -->
+<section class="pane" id="p-qa">
+ <div class="grid">
+  <div class="col">
+   <div class="card">
+    <div class="ch"><h2>Campaign inputs</h2><div class="sp">
+      <button class="btn sm2" id="q-sample" title="Loads a sample for the selected channel">Load sample</button>
+      <button class="btn sm2" id="q-clear">Clear</button></div></div>
+    <div class="cb">
+     <p class="sample" id="q-samplenote" hidden>Sample Circle K North America message for the selected channel. The email sample is an original NA proof-style email with the same issues found in real proofs.</p>
+     <div class="row">
+      <div class="f"><label for="q-name">Campaign name</label><input type="text" id="q-name" autocomplete="off"></div>
+      <div class="f"><label for="q-mkt">Market</label><select id="q-mkt"><option value="US">United States</option><option value="CA">Canada</option></select></div>
+      <div class="f"><label for="q-ch">Channel</label><select id="q-ch"><option>Email</option><option>SMS</option><option>Push</option><option>WhatsApp</option></select></div>
+     </div>
+     <div class="f" id="f-subj"><label for="q-subj" id="l-subj">Subject line</label><input type="text" id="q-subj" autocomplete="off">
+      <div class="cnt"><span id="c-subj"></span><span id="t-subj">Target 30–60 chars</span></div></div>
+     <div class="f" id="f-pre"><label for="q-pre">Preheader</label><input type="text" id="q-pre" autocomplete="off">
+      <div class="cnt"><span id="c-pre"></span><span>Target 40–90 chars</span></div></div>
+     <div class="f"><label for="q-body" id="l-body">Email HTML or text content</label><textarea id="q-body" spellcheck="false" placeholder="Paste the full email HTML, or the SMS / push / WhatsApp text"></textarea>
+      <div class="cnt"><span id="c-body"></span><button class="btn sm2" id="q-auto" type="button">Fill subject + preheader from HTML</button></div></div>
+     <div class="f"><label for="q-lp" id="l-lp">Landing page URL</label><input type="url" id="q-lp" autocomplete="off" placeholder="https://"></div>
+     <div class="f"><label for="q-aud">Audience</label><input type="text" id="q-aud" autocomplete="off"></div>
+     <div class="acts"><button class="btn pr" id="q-save" title="Ctrl + Enter">Run QA and save to history</button><button class="btn" id="q-copy">Copy report</button></div>
+    </div>
+   </div>
+   <div class="card">
+    <div class="ch"><h3>QA history</h3><span class="muted sm" id="qh-n"></span><div class="sp"><button class="btn sm2" id="qh-csv">Copy CSV</button><button class="btn sm2 x" id="qh-clear">Clear all</button></div></div>
+    <ul class="hist" id="qh"></ul>
+   </div>
+  </div>
+
+  <div class="col">
+   <div class="card">
+    <div class="sc">
+     <div class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e2e8f0" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" style="transition:stroke-dashoffset .4s"/></svg>
+      <div class="n"><div><b id="score">–</b><span>out of 100</span></div></div></div>
+     <div>
+      <span class="badge" id="badge">–</span>
+      <div class="verdict" id="verdict"></div>
+      <div class="tallies" id="tallies"></div>
+      <div class="muted sm">Green 85+ · Amber 60–84 · Red below 60. Results update as you type.</div>
+     </div>
+    </div>
+   </div>
+   <div class="card">
+    <div class="ch"><h3>Score deductions</h3><span class="muted sm">Start at 100, each rule deducts once</span></div>
+    <table><thead><tr><th>Rule</th><th>Finding</th><th class="num">Points</th></tr></thead><tbody id="ded"></tbody></table>
+   </div>
+   <div class="card"><div class="ch"><h3>Fix before sending</h3><span class="muted sm" id="fix-n"></span></div><ol class="fix" id="fix"></ol></div>
+   <div class="card"><div class="ch"><h3>Checks</h3><div class="sp"><button class="btn sm2" id="exp">Expand all</button></div></div><div id="checks"></div></div>
+   <div class="card"><div class="ch"><h3>Links and UTM</h3><span class="muted sm" id="ln-n"></span></div><div class="scroll"><table class="stack"><thead><tr><th>Link</th><th>Source</th><th style="white-space:nowrap">UTM s/m/c</th><th>Status</th></tr></thead><tbody id="links"></tbody></table></div></div>
+   <div class="card"><div class="ch"><h3>Personalization tokens</h3><span class="muted sm" id="tk-n"></span></div><div class="scroll"><table class="stack"><thead><tr><th>Token</th><th>Where</th><th>Syntax</th><th>Fallback</th></tr></thead><tbody id="toks"></tbody></table></div></div>
+   <div class="card"><div class="ch"><h3>Preview</h3><span class="muted sm" id="pv-n"></span></div><div id="pv"></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ TAB 2 ============ -->
+<section class="pane" id="p-utm" hidden>
+ <div class="grid">
+  <div class="col">
+   <div class="card">
+    <div class="ch"><h2>Campaign naming</h2><span class="muted sm">date · market · brand · channel · type · name · segment · version</span></div>
+    <div class="cb">
+     <div class="row">
+      <div class="f"><label for="n-date">Launch date</label><input type="date" id="n-date"></div>
+      <div class="f"><label for="n-dfmt">Date format</label><select id="n-dfmt"><option value="ymd">YYYYMMDD</option><option value="y-m-d">YYYY-MM-DD</option><option value="ymd6">YYMMDD</option><option value="ym">YYYYMM</option><option value="none">No date</option></select></div>
+     </div>
+     <div class="row">
+      <div class="f"><label for="n-mkt">Market</label><input type="text" id="n-mkt" list="dl-mkt" autocomplete="off"></div>
+      <div class="f"><label for="n-brand">Brand / business unit</label><input type="text" id="n-brand" autocomplete="off" placeholder="optional"></div>
+     </div>
+     <div class="row">
+      <div class="f"><label for="n-ch">Channel</label><select id="n-ch"><option value="EML">Email (EML)</option><option value="SMS">SMS</option><option value="PSH">Push (PSH)</option><option value="WA">WhatsApp (WA)</option></select></div>
+      <div class="f"><label for="n-type">Campaign type</label><select id="n-type"><option value="PROMO">Promotional</option><option value="NEWS">Newsletter</option><option value="TRIG">Triggered</option><option value="LIFE">Lifecycle</option><option value="TRANS">Transactional</option><option value="EVENT">Event</option><option value="SURVEY">Survey</option><option value="REACT">Reactivation</option></select></div>
+     </div>
+     <div class="f"><label for="n-desc">Campaign name / descriptor</label><input type="text" id="n-desc" autocomplete="off"></div>
+     <div class="row">
+      <div class="f"><label for="n-seg">Segment</label><input type="text" id="n-seg" autocomplete="off" placeholder="optional"></div>
+      <div class="f"><label for="n-ver">Version / variant</label><input type="text" id="n-ver" autocomplete="off" placeholder="v1, A, B"></div>
+     </div>
+     <div class="row">
+      <div class="f"><label for="n-sep">Separator</label><select id="n-sep"><option value="_">Underscore _</option><option value="-">Hyphen -</option></select></div>
+      <div class="f"><label for="n-case">Case</label><select id="n-case"><option value="mixed">CODES upper, name lower</option><option value="lower">all lower</option><option value="upper">ALL UPPER</option></select></div>
+     </div>
+     <label>Generated campaign name</label>
+     <div class="out"><div class="outv big" id="n-out"></div><button class="btn" id="n-copy">Copy</button></div>
+     <ul class="notes" id="n-notes"></ul>
+    </div>
+   </div>
+   <div class="card">
+    <div class="ch"><h3>Bulk link tagger</h3><span class="muted sm">Applies the UTM values on the right to every line</span></div>
+    <div class="cb">
+     <div class="f"><label for="b-in">URLs, one per line</label><textarea id="b-in" rows="5" spellcheck="false" placeholder="https://www.circlek.com/inner-circle&#10;https://www.circlek.com/stores?ref=email"></textarea></div>
+     <div class="f"><label for="b-out">Tagged URLs</label><textarea id="b-out" rows="5" readonly spellcheck="false"></textarea></div>
+     <div class="acts"><button class="btn" id="b-copy">Copy all</button><span class="muted sm" id="b-n" style="align-self:center"></span></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="col">
+   <div class="card">
+    <div class="ch"><h2>UTM builder</h2><div class="sp"><label class="chk-l"><input type="checkbox" id="u-clean" checked> Auto-clean values</label></div></div>
+    <div class="cb">
+     <div class="f"><label for="u-base">Destination URL</label><input type="url" id="u-base" autocomplete="off" placeholder="https://"></div>
+     <div class="row">
+      <div class="f"><label for="u-src">utm_source</label><input type="text" id="u-src" list="dl-src" autocomplete="off"></div>
+      <div class="f"><label for="u-med">utm_medium</label><input type="text" id="u-med" list="dl-med" autocomplete="off"></div>
+     </div>
+     <div class="f"><label for="u-camp">utm_campaign</label><input type="text" id="u-camp" autocomplete="off">
+      <div class="cnt"><label class="chk-l sm" style="font-size:12px"><input type="checkbox" id="u-sync" checked> Use generated campaign name</label><span></span></div></div>
+     <div class="row">
+      <div class="f"><label for="u-cont">utm_content</label><input type="text" id="u-cont" autocomplete="off" placeholder="e.g. hero_cta"></div>
+      <div class="f"><label for="u-term">utm_term</label><input type="text" id="u-term" autocomplete="off" placeholder="optional"></div>
+     </div>
+     <label>Tagged URL</label>
+     <div class="out"><div class="outv" id="u-out"></div></div>
+     <div class="chips" id="u-chips"></div>
+     <ul class="notes" id="u-notes"></ul>
+     <div class="acts" style="margin-top:12px">
+      <button class="btn pr" id="u-copy">Copy URL</button>
+      <button class="btn" id="u-save">Save to history</button>
+      <button class="btn" id="u-qa">Send to QA checker</button>
+      <a class="btn" id="u-open" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Open link</a>
+     </div>
+    </div>
+   </div>
+   <div class="card">
+    <div class="ch"><h3>Builder history</h3><span class="muted sm" id="uh-n"></span><div class="sp"><button class="btn sm2 x" id="uh-clear">Clear all</button></div></div>
+    <ul class="hist" id="uh"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<datalist id="dl-mkt"><option>US</option><option>CA</option><option>NA</option></datalist>
+<datalist id="dl-src"><option>newsletter</option><option>crm</option><option>adobe_campaign</option><option>braze</option><option>sfmc</option><option>klaviyo</option><option>app</option></datalist>
+<datalist id="dl-med"><option>email</option><option>sms</option><option>push</option><option>whatsapp</option><option>social</option><option>cpc</option><option>display</option><option>referral</option></datalist>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const K={draft:'crmops.draft.v3',qh:'crmops.qa.history.v1',uh:'crmops.utm.history.v1'};
+const len=s=>[...String(s||'')].length;
+const short=(u,n=90)=>u.length>n?u.slice(0,n-1)+'…':u;
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fmtTs=t=>{const d=new Date(t);return d.toLocaleDateString(undefined,{day:'2-digit',month:'short'})+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1600)}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copied')}catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied')}catch(_){toast('Copy blocked: select and copy manually')}ta.remove()}}
+const PILL={fail:'<span class="pill p-f">Fail</span>',warn:'<span class="pill p-w">Warn</span>',pass:'<span class="pill p-p">Pass</span>',info:'<span class="pill p-i">Info</span>'};
+const rag=s=>s>=85?['Green','b-g','#16a34a']:s>=60?['Amber','b-a','#d97706']:['Red','b-r','#dc2626'];
+
+/* ---------------- tabs ---------------- */
+function showTab(t){if(!['qa','utm'].includes(t))t='qa';for(const b of $$('.tab'))b.setAttribute('aria-selected',b.dataset.t===t);for(const p of $$('.pane'))p.hidden=p.id!=='p-'+t;try{if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}catch(e){}}
+for(const b of $$('.tab'))b.addEventListener('click',()=>showTab(b.dataset.t));
+addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
+
+/* ---------------- QA engine ---------------- */
+const TOKDEF=[
+ {type:'<%= %>',rx:/<%=\s*([\s\S]*?)\s*%>/g},
+ {type:'{{ }}',rx:/\{\{\{?\s*([\s\S]*?)\s*\}?\}\}/g},
+ {type:'%Field%',rx:/%([A-Za-z_][\w.]{2,}(?:\|[^%\n<>]{1,40})?)%/g,fb:/\|\s*\S/},
+ {type:'@field@',rx:/@([A-Za-z_][\w.]{2,}(?:\|[^@\n<>]{1,40})?)@/g,fb:/\|\s*\S/},
+ {type:'*|MERGE|*',rx:/\*\|([A-Z0-9_]+(?::[^|]{1,40})?)\|\*/g,fb:/:\S/}
+];
+const FB_INLINE=/\|\||\?\?|\?\s*[^:]+:|\|\s*default|default\s*[:(]|\bfallback\b|\bor\s*["']/i;
+const FB_WORDS=/["']\s*(there|friend|valued customer|customer|subscriber|member|guest|reader)\s*["']|\|\s*(there|friend|valued customer|customer)\b/i;
+const SYS_TOK=/(url|link|unsub|opt.?out|prefer|mirror|webview|web_?version|view.?online|year|date|time|tracking|delivery|\bid\b|_id\b|include|logo|image|img|domain|footer|header|address|company|archive|list)/i;
+function findTokens(text,where){
+ const out=[];if(!text)return out;
+ for(const d of TOKDEF){d.rx.lastIndex=0;let m;
+  while((m=d.rx.exec(text))){const raw=m[0],inner=m[1]||'';
+   if(d.type==='<%= %>'&&/^@?\s*include/i.test(inner))continue;
+   const after=text.slice(m.index+raw.length,m.index+raw.length+260),before=text.slice(Math.max(0,m.index-260),m.index);
+   const inl=FB_INLINE.test(inner)||FB_WORDS.test(inner)||(d.fb&&d.fb.test(inner));
+   const cond=/\belse\b/i.test(after)&&/\bif\b/i.test(before);
+   out.push({raw,type:d.type,where,fb:inl||cond,how:inl?'Inline default':cond?'If / else block':'',sys:/^\s*\d+\s*$/.test(inner)||SYS_TOK.test(inner)&&!/name|first|last/i.test(inner)});
+  }}
+ return out;
+}
+const SPAM=['free','act now','guaranteed','winner','cash','urgent','risk-free','click here','buy now','limited time','no cost','earn money','congratulations','order now','cheap','best price','no obligation','once in a lifetime','100%','$$$','!!!'];
+function spamHits(s){const h=[];for(const w of SPAM){if(/^[a-z]/.test(w)){if(new RegExp('\\b'+w.replace(/-/g,'\\-')+'\\b','i').test(s))h.push(w.toUpperCase())}else if(s.includes(w))h.push(w)}
+ if(/!{2,}/.test(s)&&!h.includes('!!!'))h.push('repeated !');if(/\${2}/.test(s)&&!h.includes('$$$'))h.push('$$');return h}
+const CAPS_OK=new Set(['TV','USB','UK','EU','US','USA','OLED','QLED','SMS','VIP','FAQ','HD','UHD','AI','PC','ID','NEW','NA','CA','AC','WARNING','ZYN']);
+const RX_UNSUB=/unsubscri|opt[\s-]?out|\bunsub|UnsubscriptionLink|remove me|d[ée]sabonner|d[ée]sinscri/i;
+const RX_STOP=/\b(stop|stopp|opt[\s-]?out|unsubscribe)\b/i;
+const RX_PREF=/preference|manage (your )?(subscription|email|settings|preferences|communications)|email settings|subscription (settings|center|centre)|update (your )?profile|communication settings|pr[ée]f[ée]rences/i;
+const RX_ADDR=[/\b\d{1,6}\s+(?:[NSEW]\.?\s+|(?:North|South|East|West)\s+)?(?:[A-Z0-9][A-Za-z0-9.'-]*\s+){0,3}(Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Lane|Ln|Drive|Dr|Way|Parkway|Pkwy|Highway|Hwy|Court|Ct|Place|Pl|Trail|Suite|Ste|Rue|Chemin)\b\.?,/,
+ /\b(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC),?\s+\d{5}(?:-\d{4})?\b/,
+ /\b(AB|BC|MB|NB|NL|NS|NT|NU|ON|PE|QC|SK|YT)\b,?\s+[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]\s?\d[ABCEGHJ-NPRSTV-Z]\d\b/,
+ /\b(postal address|mailing address|corporate office|p\.?\s?o\.?\s?box)\b/i];
+const RX_APPLINK=/onelink\.me|\.app\.link\b|\.page\.link\b|adj\.st|app\.adjust\.com|\.go\.link\b/i;
+const PLACEHOLDER=/^\s*$|^#$|^\[[^\]]*\]$|\[(link|url|cta|insert)[^\]]*\]|example\.(com|org|net)|yourdomain|your-domain|\bdomain\.com|lorem|\btbd\b|xxx|placeholder|insert.?link|^javascript:/i;
+const RX_MIRROR=/\/nl\/jsp\/m\.jsp|MirrorPage|view.?online|web.?version|webview/i;
+const RX_TRACK=/\/r\/\?id=|\/nl\/jsp\/r\.jsp|\/r\.jsp\?|\/ls\/click\?|\/ss\/c\/|\/wf\/click|\/track\/click|\/\/click\.[a-z0-9.-]+\//i;
+const decode=s=>s.replace(/&amp;/gi,'&').replace(/&#38;/g,'&').replace(/&quot;/gi,'"');
+const stripTags=h=>h.replace(/<style[\s\S]*?<\/style>/gi,' ').replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<!--[\s\S]*?-->/g,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&');
+
+function parseUtm(url,channel){
+ const r={has:{},issues:[],warns:[]};
+ const q=(url.split('#')[0].split('?')[1]||'');const seen={};
+ for(const kv of q.split('&')){if(!kv)continue;const i=kv.indexOf('=');const k=(i<0?kv:kv.slice(0,i)).toLowerCase();let v=i<0?'':kv.slice(i+1);
+  if(!k.startsWith('utm_'))continue;seen[k]=(seen[k]||0)+1;let dv=v;try{dv=decodeURIComponent(v.replace(/\+/g,' '))}catch(e){}
+  r.has[k]=dv;}
+ for(const k in seen)if(seen[k]>1)r.warns.push(k+' appears '+seen[k]+' times');
+ r.missing=['utm_source','utm_medium','utm_campaign'].filter(k=>!r.has[k]);
+ for(const k in r.has){const v=r.has[k];
+  if(/<%|\{\{|%[A-Za-z]/.test(v)){r.warns.push(k+' uses a dynamic token');continue}
+  if(/\s/.test(v))r.issues.push(k+' contains spaces');
+  else if(/[^A-Za-z0-9_.\-]/.test(v))r.issues.push(k+' has special characters ('+[...new Set(v.replace(/[A-Za-z0-9_.\-]/g,''))].join(' ')+')');
+  if(/[A-Z]/.test(v))r.warns.push(k+' has uppercase letters (GA4 is case-sensitive)');
+  if(v==='')r.issues.push(k+' is empty');}
+ const want={Email:'email',SMS:'sms',Push:'push',WhatsApp:'whatsapp'}[channel];
+ if(r.has.utm_medium&&want&&r.has.utm_medium.toLowerCase()!==want)r.warns.push('utm_medium is "'+r.has.utm_medium+'", expected "'+want+'" for '+channel);
+ return r;
+}
+function extractLinks(body,lp,channel){
+ const out=[],seen=new Set();
+ const add=(u,src)=>{u=decode(String(u)).trim();const key=u+'|'+src;if(seen.has(u))return;seen.add(u);out.push({url:u,src})};
+ const isHtml=/<a\b/i.test(body);
+ body.replace(/<a\b[^>]*?\bhref\s*=\s*(["'])([\s\S]*?)\1/gi,(m,q,u)=>{add(u,'href');return m});
+ body.replace(/<a\b(?![^>]*\bhref)[^>]*>/gi,m=>{add('','href (missing)');return m});
+ const text=stripTags(body);
+ if(!isHtml)text.replace(/\b(?:https?:\/\/|www\.)[^\s<>"')\]]+/gi,u=>{add(u.replace(/[.,;:!?]+$/,''),'text');return u});
+ text.replace(/\[(?:link|url|cta[ _]?link|insert[^\]]*)\]/gi,u=>{add(u,'text');return u});
+ if(lp&&lp.trim())add(lp,'landing page');
+ for(const l of out){const u=l.url;l.problems=[];l.warns=[];
+  if(/^mailto:/i.test(u)){l.kind='mailto';continue}
+  if(/^(tel|sms):/i.test(u)){l.kind='tel';continue}
+  if(PLACEHOLDER.test(u)){l.kind='placeholder';l.problems.push(u.trim()===''?'Empty link':u==='#'?'Link is "#"':'Placeholder link');continue}
+  if(RX_MIRROR.test(u)){l.kind='excluded';l.mirror=1;if(l.src==='landing page')l.warns.push('This is the email mirror page (view online), not the landing page');continue}
+  if(RX_APPLINK.test(u)){l.kind='applink';continue}
+  if(RX_TRACK.test(u)){l.kind='tracked';l.warns.push('Tracked redirect: UTMs are hidden inside it. Verify them in the delivery source, not the proof');continue}
+  if(RX_UNSUB.test(u)||RX_PREF.test(u)||/^\s*(<%|\{\{|\*\||%[A-Za-z]|@[A-Za-z])/.test(u)&&!/^https?:/i.test(u)){l.kind='excluded';continue}
+  l.kind='web';
+  if(/^[a-z][a-z0-9+.-]*:\/\//i.test(u)&&!/^https?:/i.test(u)){l.kind='deeplink';l.utm=parseUtm(u,channel);if(l.utm.missing.length)l.warns.push('Deep link has no '+l.utm.missing.join(', ')+' (optional, but needed for app attribution)');continue}
+  if(/^http:\/\//i.test(u)){l.problems.push('Uses http, not https');l.insecure=1}
+  else if(!/^https:\/\//i.test(u))l.warns.push('No https:// scheme');
+  if(/\s/.test(u.split('?')[0]))l.warns.push('Space in URL path');
+  l.utm=parseUtm(u,channel);
+  if(l.utm.missing.length)l.problems.push('Missing '+l.utm.missing.join(', '));
+  l.problems.push(...l.utm.issues);l.warns.push(...l.utm.warns);
+ }
+ return out;
+}
+function analyze(v){
+ const em=v.ch==='Email',sections=[],ded=[];
+ const S=(name,items)=>sections.push({name,items});
+ const body=v.body||'',subj=(v.ch==='SMS'||v.ch==='WhatsApp')?'':(v.subj||'').trim(),pre=em?(v.pre||'').trim():'';
+ const toks=[...findTokens(subj,'Subject'),...findTokens(pre,'Preheader'),...findTokens(body,'Content')];
+ const needFb=toks.filter(t=>!t.sys);const noFb=needFb.filter(t=>!t.fb);
+ // 1 subject
+ const si=[];let subjBad=false;
+ if(v.ch==='Push'){const L=len(subj);
+  if(!L){si.push(['fail','Push title is empty']);subjBad=true}
+  else if(L>50){si.push(['fail','Push title is '+L+' characters: keep it to 50 or fewer, longer titles are cut off']);subjBad=true}
+  else si.push(['pass','Push title length '+L+' characters']);
+  const sp=spamHits(subj);if(sp.length)si.push(['warn','Spam-style wording: '+sp.map(w=>'<code>'+esc(w)+'</code>').join(' ')]);
+  const bad=toks.filter(t=>t.where==='Subject'&&!t.sys&&!t.fb);if(bad.length)si.push(['fail','Token without fallback in title: '+bad.map(t=>'<code>'+esc(t.raw)+'</code>').join(' ')]);}
+ else if(!em){si.push(['info','No subject line in '+v.ch+': the message text is checked under Campaign and channel.'])}
+ else{const L=len(subj);
+  if(!L){si.push(['fail','Subject line is empty']);subjBad=true}
+  else if(L>60){si.push(['fail','Subject is '+L+' characters: over 60 gets cut off in most inboxes']);subjBad=true}
+  else if(L<20)si.push(['warn','Subject is short ('+L+' characters); 30–60 usually performs best']);
+  else si.push(['pass','Length '+L+' characters']);
+  const bare=subj.replace(/<%[\s\S]*?%>|\{\{[\s\S]*?\}\}|%\w+%|@\w+@/g,' ');const letters=bare.replace(/[^A-Za-z]/g,'');
+  const up=letters.replace(/[^A-Z]/g,'').length;
+  if(letters.length>=6&&up/letters.length>.8)si.push(['fail','Subject is in ALL CAPS']);
+  else{const cw=(bare.match(/\b[A-Z]{3,}\b/g)||[]).filter(w=>!CAPS_OK.has(w));if(cw.length)si.push(['warn','Shouting words: '+cw.map(w=>'<code>'+esc(w)+'</code>').join(' ')]);else if(L)si.push(['pass','No ALL CAPS shouting'])}
+  const sp=spamHits(subj);if(sp.length)si.push(['warn','Spam trigger words: '+sp.map(w=>'<code>'+esc(w)+'</code>').join(' ')]);else if(L)si.push(['pass','No common spam trigger words']);
+  const st=toks.filter(t=>t.where==='Subject'&&!t.sys);
+  if(st.length){const bad=st.filter(t=>!t.fb);bad.length?si.push(['fail','Token without fallback in subject: '+bad.map(t=>'<code>'+esc(t.raw)+'</code>').join(' ')]):si.push(['pass','Subject personalization has a fallback'])}
+ }
+ S(v.ch==='Push'?'Push title':'Subject line',si);
+ // 2 preheader
+ const pi=[];let preBad=false;
+ if(!em)pi.push(['info','Preheader applies to Email only.']);
+ else{const L=len(pre);
+  if(!L){pi.push(['fail','Preheader is empty: inboxes will show the first text of the email instead']);preBad=true}
+  else{ if(subj&&pre.toLowerCase()===subj.toLowerCase()){pi.push(['fail','Preheader is the same as the subject']);preBad=true}
+   else pi.push(['pass','Preheader differs from subject']);
+   if(L<40)pi.push(['warn','Preheader is '+L+' characters; aim for 40–90']);else if(L>90)pi.push(['warn','Preheader is '+L+' characters; text past ~90 is usually hidden']);else pi.push(['pass','Length '+L+' characters']);
+   const pt=toks.filter(t=>t.where==='Preheader'&&!t.sys&&!t.fb);if(pt.length)pi.push(['fail','Token without fallback: '+pt.map(t=>'<code>'+esc(t.raw)+'</code>').join(' ')]);}
+ }
+ S('Preheader',pi);
+ // 3 personalization
+ const ti=[];
+ if(!toks.length)ti.push(['info','No personalization tokens found (checked <code>&lt;%= %&gt;</code>, <code>{{ }}</code>, <code>%Field%</code>, <code>@field@</code>, <code>*|MERGE|*</code>)']);
+ else{ const g={};for(const t of noFb){g[t.raw]=g[t.raw]||{t,n:0};g[t.raw].n++}
+  for(const k in g)ti.push(['fail','<code>'+esc(k)+'</code> in '+g[k].t.where+(g[k].n>1?' ('+g[k].n+'×)':'')+' has no fallback. Add a default such as "there", "friend" or "valued customer".']);
+  const okN=needFb.length-noFb.length;if(okN)ti.push(['pass',okN+' personal token'+(okN>1?'s have':' has')+' a fallback']);
+  const sysN=toks.length-needFb.length;if(sysN)ti.push(['info',sysN+' system token'+(sysN>1?'s':'')+' (links, dates, IDs): no fallback needed']);}
+ S('Personalization',ti);
+ // 4+5 links & utm
+ const links=extractLinks(body,v.lp,v.ch);const web=links.filter(l=>l.kind==='web');
+ const li=[];
+ if(!links.length)li.push([v.ch==='Push'?'info':'warn','No links found in content or landing page']);
+ else li.push(['info',links.length+' link'+(links.length>1?'s':'')+' found: '+web.length+' trackable, '+links.filter(l=>l.kind==='tracked').length+' tracked redirect, '+links.filter(l=>l.kind==='excluded').length+' unsubscribe/mirror/system, '+links.filter(l=>l.kind==='mailto'||l.kind==='tel').length+' mailto/tel']);
+ const insecure=web.filter(l=>l.insecure),ph=links.filter(l=>l.kind==='placeholder');
+ let dlMissing=false;
+ if(v.ch==='Push'){const lp=(v.lp||'').trim();
+  if(!lp){dlMissing=true;li.push(['fail','Push deep link / URL is missing: the tap has nowhere to go'])}
+  else if(/^[a-z][a-z0-9+.-]*:\/\//i.test(lp)&&!/^https?:/i.test(lp))li.push(['pass','App deep link: <code>'+esc(short(lp,80))+'</code>'])}
+ insecure.forEach(l=>li.push(['fail','http link: <span class="url">'+esc(short(l.url))+'</span>']));
+ ph.forEach(l=>li.push(['fail',esc(l.problems[0])+': <code>'+esc(l.url||'(empty)')+'</code>']));
+ web.filter(l=>l.warns.includes('No https:// scheme')).forEach(l=>li.push(['warn','No scheme: <span class="url">'+esc(short(l.url))+'</span>']));
+ if(web.length&&!insecure.length&&!ph.length)li.push(['pass','All trackable links use https and no placeholders']);
+ const trk=links.filter(l=>l.kind==='tracked').length;
+ if(trk||links.some(l=>l.mirror))li.unshift(['warn','Adobe Campaign proof HTML detected'+(trk?': '+trk+' tracked redirect link'+(trk>1?'s are':' is')+' listed but not scored for UTM. Check UTMs on the delivery source HTML before sending':' (mirror page link found)')]);
+ S('Links',li);
+ const ui=[];const noUtm=web.filter(l=>l.utm.missing.length);
+ if(!web.length)ui.push(['info','No trackable links to check']);
+ else{ noUtm.forEach(l=>ui.push(['fail','Missing '+l.utm.missing.join(', ')+': <span class="url">'+esc(short(l.url))+'</span>']));
+  web.forEach(l=>l.utm.issues.forEach(x=>ui.push(['fail',esc(x)+': <span class="url">'+esc(short(l.url,60))+'</span>'])));
+  const wset={};web.forEach(l=>l.utm.warns.forEach(x=>wset[x]=(wset[x]||0)+1));for(const x in wset)ui.push(['warn',esc(x)+(wset[x]>1?' ('+wset[x]+' links)':'')]);
+  const camps=[...new Set(web.map(l=>l.utm.has.utm_campaign).filter(Boolean))];
+  if(camps.length>1)ui.push(['warn','Links use '+camps.length+' different utm_campaign values: '+camps.map(c=>'<code>'+esc(c)+'</code>').join(' ')]);
+  if(!noUtm.length&&!web.some(l=>l.utm.issues.length))ui.push(['pass','All '+web.length+' trackable links carry clean utm_source, utm_medium and utm_campaign']);}
+ S('UTM parameters',ui);
+ // 6 compliance
+ const ci=[];let compBad=false;const plain=stripTags(body),ca=v.mkt==='CA';
+ if(v.ch==='Email'){
+  const u=RX_UNSUB.test(body),p=RX_PREF.test(body),a=RX_ADDR.some(r=>r.test(plain));
+  ci.push([u?'pass':'fail',u?'Unsubscribe link or text present':'No unsubscribe link or text found']);
+  ci.push([p?'pass':'fail',p?'Preference center link present':'No preference center / manage subscription link found']);
+  const law=ca?'CASL':'CAN-SPAM';
+  ci.push([a?'pass':'fail',a?'Physical postal address found ('+law+')':'No physical postal address: '+law+' requires one (street, city, state/province and ZIP/postal code, or a PO Box)']);
+  compBad=!(u&&p&&a);
+  if(ca){const ct=/contact us|customer (service|care)|1-?8\d{2}-?\d{3}-?\d{4}|\(\d{3}\)\s?\d{3}-\d{4}|\b\d{3}-\d{3}-\d{4}\b/i.test(plain);
+   ci.push([ct?'pass':'fail',ct?'Contact method present (CASL)':'CASL: add a contact method (phone number, email or web contact page)']);if(!ct)compBad=true;
+   if(!/[àâçéèêëîïôûùüÿœ]|\b(votre|vous|nous|avec|pour)\b/i.test(plain))ci.push(['info','No French copy found: Quebec subscribers need a French version']);}
+ }else if(v.ch==='SMS'||v.ch==='WhatsApp'){
+  const s=RX_STOP.test(plain);ci.push([s?'pass':'fail',s?'Opt-out instruction present (e.g. Reply STOP)':'No opt-out instruction (e.g. "Reply STOP to opt out")']);compBad=!s;
+  if(v.ch==='SMS'){const help=/\bHELP\b/.test(plain),rates=/msg\s*(&|and)\s*data rates|message and data rates/i.test(plain),brand=/^\s*circle\s?k\b/i.test(plain);
+   ci.push([help?'pass':'warn',help?'HELP instruction present':'Add "Reply HELP for help" (CTIA guidelines)']);
+   ci.push([rates?'pass':'warn',rates?'"Msg & data rates may apply" present':'Add "Msg & data rates may apply" (CTIA guidelines)']);
+   ci.push([brand?'pass':'warn',brand?'Message starts with the brand name':'Start the SMS with the brand name, e.g. "Circle K: …"']);}
+  ci.push(['info','Preference center and postal address are not required in '+v.ch]);
+ }else ci.push(['info','Push opt-out is handled by device / app settings: no footer required']);
+ S('Compliance',ci);
+ // legal + offer terms (NA)
+ const gi=[];let regBad=false,regN=0;const allT=subj+' '+pre+' '+plain;
+ if(/\b(nicotine|tobacco|cigars?|cigarettes?|vapes?|vaping|e-?cigs?|zyn|black buffalo|juul|vuse|velo|snus)\b/i.test(allT)){
+  const w=/WARNING:\s*This product contains nicotine\.?\s*Nicotine is an addictive chemical/i.test(plain),age=/\b21\s*\+|21 (years|and older)|adult[^.]{0,40}21/i.test(plain);
+  gi.push([w?'pass':'fail',w?'FDA nicotine warning present':'Nicotine product promoted without the FDA warning: "WARNING: This product contains nicotine. Nicotine is an addictive chemical."']);
+  gi.push([age?'pass':'fail',age?'21+ age restriction stated':'Nicotine offer must state 21+ only']);if(!w)regN++;if(!age)regN++;}
+ if(/\b(beer|wine|spirits|vodka|whiske?y|tequila|rum|hard seltzer|alcohol|alcoholic|cocktails?)\b/i.test(allT)&&!/alcohol purchases may qualify/i.test(plain)){
+  const age=/\b21\s*\+|legal drinking age|21 (years|and older)/i.test(plain),resp=/(drink|enjoy) responsibly/i.test(plain);
+  gi.push([age?'pass':'fail',age?'Legal drinking age stated':'Alcohol offer must state 21+ / legal drinking age']);gi.push([resp?'pass':'warn',resp?'"Drink responsibly" present':'Add "Please drink responsibly"']);if(!age)regN++;}
+ if(/\b(lottery|powerball|mega millions|scratchers?)\b/i.test(allT)&&!/lottery purchases are excluded/i.test(plain))gi.push(['info','Lottery mentioned: check the state age limit and responsible-play wording']);
+ regBad=regN>0;
+ const refs=new Set(),notes=new Set();
+ plain.replace(/[A-Za-z0-9.)%$](\*{1,3})(?!\*)/g,(m,x)=>{refs.add(x.length);return m});
+ plain.replace(/(?:^|\s)(\*{1,3})(?=[A-Z0-9])/g,(m,x)=>{notes.add(x.length);return m});
+ for(const n of refs)if(!notes.has(n))gi.push(['fail','Claim marked '+'*'.repeat(n)+' has no matching footnote']);
+ for(const n of notes)if(!refs.has(n))gi.push(['warn','Footnote '+'*'.repeat(n)+' is not referenced in the copy']);
+ if(refs.size&&[...refs].every(n=>notes.has(n)))gi.push(['pass','All '+refs.size+' footnote marker'+(refs.size>1?'s have':' has')+' a matching disclaimer']);
+ const now=new Date();now.setHours(0,0,0,0);
+ plain.replace(/\b(valid|expires?|ends?|through|until|thru)\b[^.\d]{0,20}(\d{1,2})\/(\d{1,2})\/(\d{2,4})\b/gi,(m,w,mo,d,y)=>{y=+y<100?2000+ +y:+y;const dt=new Date(y,mo-1,+d);
+  gi.push(dt<now?['fail','Offer date has passed: "'+esc(m.trim())+'"']:['pass','Offer valid through '+dt.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})]);return m});
+ const cy=plain.match(/(?:©|copyright)(?:\s*©)?\s*(\d{4})/i);if(cy)gi.push(+cy[1]===now.getFullYear()?['pass','Copyright year '+cy[1]]:['warn','Copyright year is '+cy[1]+'; current year is '+now.getFullYear()]);
+ if(/\b(free|save|off|deal|discount|points?|reward)\b/i.test(allT)&&v.ch==='Email'&&!/terms|conditions|restrictions|void where prohibited/i.test(plain))gi.push(['warn','Offer copy without terms / restrictions text']);
+ if(!gi.length)gi.push(['info','No regulated products, footnotes or offer dates found']);
+ S('Legal and offer terms',gi);
+ // 7 images
+ const ii=[];const imgs=body.match(/<img\b[^>]*>/gi)||[];let imgBad=0,px=0;
+ if(!imgs.length)ii.push(['info','No <img> tags found']);
+ else{imgs.forEach(t=>{const src=(t.match(/\bsrc\s*=\s*(["'])(.*?)\1/i)||[])[2]||'(no src)';if(/\b(width|height)\s*=\s*["']?[01](?![0-9])/i.test(t)||RX_TRACK.test(src)){px++;return}const am=t.match(/\balt\s*=\s*(["'])([\s\S]*?)\1|\balt\s*=\s*([^\s>]+)/i);
+   if(!am){imgBad++;ii.push(['fail','Missing alt: <span class="url">'+esc(short(src,70))+'</span>'])}
+   else{const altv=(am[2]||am[3]||'').trim();
+    if(!altv)ii.push(['warn','Empty alt (fine only for decorative images): <span class="url">'+esc(short(src,70))+'</span>']);
+    else if(/^(image alt text|alt text|alt|image|img|photo|picture|banner|graphic|hero|untitled|placeholder|todo|tbd|insert alt.*|x+)$/i.test(altv)||/\.(png|jpe?g|gif|webp)$/i.test(altv)){imgBad++;ii.push(['fail','Placeholder alt text "'+esc(altv)+'": <span class="url">'+esc(short(src,70))+'</span>'])}}});
+  if(px)ii.push(['info',px+' tracking pixel'+(px>1?'s':'')+' ignored']);
+  if(!imgBad&&imgs.length>px)ii.push(['pass','All '+(imgs.length-px)+' image'+(imgs.length-px>1?'s have':' has')+' an alt attribute']);}
+ S('Images',ii);
+ // content / channel extras
+ const xi=[];
+ if(!body.trim())xi.push(['fail','Content is empty']);
+ if(v.ch==='SMS'){const L=len(plain.trim().replace(/\s+/g,' '));const gsm=/^[\x20-\x7E\n\r£¥èéùìòÇØøÅå_ÆæßÉ¤¡ÄÖÑÜ§¿äöñüà€]*$/.test(plain);const seg=gsm?(L<=160?1:Math.ceil(L/153)):(L<=70?1:Math.ceil(L/67));
+  xi.push([seg>2?'warn':'info',L+' characters, '+(gsm?'GSM-7':'Unicode')+' encoding: '+seg+' SMS segment'+(seg>1?'s':'')]);}
+ if(v.ch==='Push'){const bl=len(plain.trim());
+  if(!bl)xi.push(['fail','Push body text is empty']);else if(bl>178)xi.push(['warn','Push body is '+bl+' characters: iOS shows about 178 on the lock screen, Android about 240']);else if(bl>110)xi.push(['warn','Push body is '+bl+' characters: aim for 110 or fewer so it is not truncated']);else xi.push(['pass','Push body '+bl+' characters']);
+  if(/<[a-z][^>]*>/i.test(body))xi.push(['warn','Push body contains HTML tags: push notifications show plain text only']);
+  const emo=(subj+plain).match(/\p{Extended_Pictographic}/gu)||[];if(emo.length>3)xi.push(['warn',emo.length+' emoji: keep it to 1 or 2']);
+  if(/\b(click here|tap here)\b/i.test(plain))xi.push(['warn','"Tap/click here" wastes space: say what happens instead']);}
+ if(v.ch==='WhatsApp'){const vars=(body.match(/\{\{\s*\d+\s*\}\}/g)||[]).length;if(vars)xi.push(['info',vars+' template variable'+(vars>1?'s':'')+' ({{1}} style): provide sample values for Meta template approval']);}
+ if(v.ch==='WhatsApp'&&len(plain)>1024)xi.push(['fail','WhatsApp template body exceeds 1024 characters']);
+ const nm=(v.name||'').trim();
+ if(!nm)xi.push(['warn','Campaign name is empty']);else if(/\s/.test(nm)||/[^A-Za-z0-9_\-.]/.test(nm))xi.push(['warn','Campaign name has spaces or special characters: build one in the UTM + Naming tab']);else xi.push(['pass','Campaign name follows a clean naming pattern']);
+ if(!(v.aud||'').trim())xi.push(['warn','Audience is not specified']);else xi.push(['info','Audience: '+esc(v.aud)]);
+ S('Campaign and channel',xi);
+
+ const R=(rule,hit,pts,find)=>ded.push({rule,hit,pts,find});
+ R('Missing unsubscribe / preference / address'+(regBad?' / legal disclaimer':''),compBad||regBad,30,(compBad||regBad)?(ci.filter(i=>i[0]==='fail').length+regN)+' compliance item(s) missing':'Footer complete');
+ R('Link missing UTM',noUtm.length>0,20,noUtm.length?noUtm.length+' link(s) without full UTM':'All tracked');
+ R('Personalization token without fallback',noFb.length>0,15,noFb.length?noFb.length+' token(s) without fallback':'None');
+ R(v.ch==='Push'?'Push title empty or over 50 chars':'Subject empty or over 60 chars',subjBad,10,(!em&&v.ch!=='Push')?'N/A for '+v.ch:subjBad?(subj?len(subj)+' chars':'Empty'):len(subj)+' chars');
+ R('Preheader empty or same as subject',preBad,5,!em?'N/A for '+v.ch:preBad?(pre?'Same as subject':'Empty'):'OK');
+ R('Image without alt text',imgBad>0,5,imgBad?imgBad+' image(s)':imgs.length?'All have alt':'No images');
+ R('http link or placeholder ([LINK], example.com)'+(v.ch==='Push'?' / missing deep link':''),insecure.length+ph.length>0||dlMissing,10,(insecure.length+ph.length||dlMissing)?[insecure.length?insecure.length+' http':'',ph.length?ph.length+' placeholder':'',dlMissing?'no deep link':''].filter(Boolean).join(', '):'None');
+ const score=Math.max(0,100-ded.filter(d=>d.hit).reduce((a,d)=>a+d.pts,0));
+ return {score,ded,sections,links,toks};
+}
+
+/* ---------------- QA UI ---------------- */
+const QF=['name','mkt','ch','subj','pre','body','lp','aud'];
+const qv=()=>Object.fromEntries(QF.map(k=>[k,$('#q-'+k).value]));
+let last=null;
+function renderQA(){
+ const v=qv();const r=analyze(v);last={v,r};
+ const [rg,cls,col]=rag(r.score);
+ $('#score').textContent=r.score;const b=$('#badge');b.className='badge '+cls;b.textContent=rg;
+ const arc=$('#arc');arc.setAttribute('stroke',col);arc.setAttribute('stroke-dashoffset',(326.7*(1-r.score/100)).toFixed(1));
+ const all=r.sections.flatMap(s=>s.items);const c=k=>all.filter(i=>i[0]===k).length;
+ const hits=r.ded.filter(d=>d.hit);
+ $('#verdict').textContent=r.score>=85?'Ready to send after a final proof':r.score>=60?'Fix the flagged items before sending':'Not ready: blocking issues found';
+ if(hits.length)$('#verdict').textContent+=' · '+hits.length+' rule'+(hits.length>1?'s':'')+' deducted';
+ $('#tallies').innerHTML=`<span><i class="dot d-f"></i>${c('fail')} fail</span><span><i class="dot d-w"></i>${c('warn')} warn</span><span><i class="dot d-p"></i>${c('pass')} pass</span><span><i class="dot d-i"></i>${c('info')} info</span>`;
+ $('#ded').innerHTML=r.ded.map(d=>`<tr class="${d.hit?'ded-hit':''}"><td>${esc(d.rule)}</td><td class="${d.hit?'':'muted'}">${esc(d.find)}</td><td class="num">${d.hit?'−'+d.pts:'<span class="ok">0</span>'}</td></tr>`).join('');
+ const open=new Set($$('#checks details[open]').map(d=>d.dataset.n));const first=!$('#checks details');
+ $('#checks').innerHTML=r.sections.map(s=>{const f=s.items.filter(i=>i[0]==='fail').length,w=s.items.filter(i=>i[0]==='warn').length;
+  const sum=f?`<span class="pill p-f">${f} fail</span>`:'';const sw=w?`<span class="pill p-w">${w} warn</span>`:'';const ok=!f&&!w?(s.items.some(i=>i[0]==='pass')?PILL.pass:PILL.info):'';
+  const isOpen=first?(f||w):open.has(s.name);
+  return `<details class="chk" data-n="${esc(s.name)}"${isOpen?' open':''}><summary>${esc(s.name)}<span class="sp">${sum}${sw}${ok}</span></summary><ul class="items">${s.items.map(i=>`<li>${PILL[i[0]]}<div>${i[1]}</div></li>`).join('')}</ul></details>`}).join('');
+ const kindL={applink:'App link (OneLink)',deeplink:'App deep link',tracked:'Tracked redirect',web:'Trackable',excluded:'Unsub / system',mailto:'mailto',tel:'tel / sms',placeholder:'Placeholder'};
+ $('#ln-n').textContent=r.links.length+' found';
+ $('#links').innerHTML=r.links.length?r.links.map(l=>{const u=l.utm;const st=l.problems.length?'fail':l.warns.length?'warn':l.kind==='web'?'pass':'info';
+  const utm=u?['utm_source','utm_medium','utm_campaign'].map(k=>u.has[k]?'<span class="ok">✓</span>':'<span style="color:var(--red);font-weight:700">✕</span>').join(' / '):'<span class="muted">n/a</span>';
+  const why=[...l.problems,...l.warns].map(esc).join('<br>');
+  return `<tr><td><div class="url">${esc(short(l.url||'(empty)',140))}</div>${why?`<div class="sm" style="margin-top:3px;color:${l.problems.length?'var(--red)':'var(--amb)'}">${why}</div>`:''}</td><td>${esc(l.src)}<div class="muted sm">${kindL[l.kind]}</div></td><td style="white-space:nowrap">${utm}</td><td>${PILL[st]}</td></tr>`}).join(''):'<tr><td colspan="4" class="empty">No links found yet.</td></tr>';
+ $('#tk-n').textContent=r.toks.length+' found';
+ $('#toks').innerHTML=r.toks.length?r.toks.map(t=>`<tr><td><code>${esc(t.raw)}</code></td><td>${esc(t.where)}</td><td>${esc(t.type)}</td><td>${t.sys?PILL.info+' <span class="muted sm">system token</span>':t.fb?PILL.pass+' <span class="muted sm">'+esc(t.how)+'</span>':PILL.fail+' <span class="muted sm">none</span>'}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">No personalization tokens detected.</td></tr>';
+ // counters
+ $('#c-subj').innerHTML='<b>'+len(v.subj)+'</b> chars';$('#c-pre').innerHTML='<b>'+len(v.pre)+'</b> chars';
+ $('#c-body').innerHTML='<b>'+len(v.body).toLocaleString()+'</b> chars';
+ const em=v.ch==='Email';$('#l-subj').textContent=v.ch==='Push'?'Push title':'Subject line';
+ $('#f-pre').hidden=!em;$('#f-subj').hidden=v.ch==='SMS'||v.ch==='WhatsApp';
+ $('#t-subj').textContent=v.ch==='Push'?'Max 50 chars':'Target 30–60 chars';
+ $('#l-body').textContent={Email:'Email HTML or text content',SMS:'SMS text',Push:'Push body text',WhatsApp:'WhatsApp template body'}[v.ch];
+ $('#l-lp').textContent={Email:'Landing page URL',SMS:'Landing page URL (link in the SMS)',Push:'Deep link / URL (required)',WhatsApp:'Button / landing page URL'}[v.ch];
+ $('#q-lp').placeholder=v.ch==='Push'?'circlek://… or https://':'https://';
+ // fix list
+ const FIX=['Add the unsubscribe link, preference-center link and postal address (CAN-SPAM; CASL also needs a contact method), plus required disclaimers such as the FDA nicotine warning and 21+. SMS / WhatsApp: add "Reply STOP to opt out".',
+  'Add utm_source, utm_medium and utm_campaign to every tracked link. Build them in tab 2 and use the bulk tagger for the rest.',
+  'Give every personal token a default, e.g. <%= recipient.firstName || "there" %> or {{ first_name | default: "there" }}.',
+  v.ch==='Push'?'Write a push title of 50 characters or fewer.':'Write a subject line of 30 to 60 characters.',
+  'Write a 40 to 90 character preheader that adds to the subject instead of repeating it.',
+  'Add descriptive alt text to every content image (alt="" only for spacers and decoration).',
+  v.ch==='Push'?'Add the deep link (e.g. circlek://…) or https URL, and replace any http:// or placeholder links.':'Replace http:// with https://, and swap placeholders ([LINK], example.com, #) for the final URLs.'];
+ const gain=hits.reduce((a,d)=>a+d.pts,0);
+ $('#fix-n').textContent=hits.length?'+'+gain+' points available':'';
+ const fx=$('#fix');fx.className='fix'+(hits.length?'':' none');
+ fx.innerHTML=hits.length?r.ded.map((d,i)=>d.hit?`<li><b>${esc(d.rule)}</b> <span class="pill p-f">−${d.pts}</span><br>${esc(FIX[i])}</li>`:'').join('')+(c('warn')?`<li class="muted">Then review the ${c('warn')} warning${c('warn')>1?'s':''} under Checks. They do not cost points.</li>`:''):'<li>No deductions. Review any warnings, send a proof and check it on mobile.</li>';
+ renderPreview(v);
+}
+let pvSrc=null;
+function renderPreview(v){const pv=$('#pv');
+ if(v.ch==='Email'){let f=pv.querySelector('iframe');
+  if(!f){pv.innerHTML='<iframe class="pvf" sandbox title="Email preview"></iframe><div class="muted sm" style="padding:6px 14px 10px">Scripts are off. Remote images may be blocked in this preview, so their alt text shows instead.</div>';f=pv.querySelector('iframe');pvSrc=null}
+  if(pvSrc!==v.body){pvSrc=v.body;f.srcdoc=v.body.trim()?v.body:'<p style="font:14px sans-serif;color:#888;padding:20px">Paste email HTML to preview it.</p>'}
+  $('#pv-n').textContent='Rendered email';return}
+ pvSrc=null;const plain=stripTags(v.body||'').replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim();
+ const head=v.ch==='Push'?`<div class="ap"><span>Circle K</span><span>now</span></div><div class="tt">${esc(v.subj||'Push title')}</div>`:`<div class="ap"><span>${v.ch==='SMS'?'SMS · Circle K':'WhatsApp · Circle K'}</span><span>now</span></div>`;
+ pv.innerHTML=`<div class="phone"><div class="bub${v.ch==='WhatsApp'?' wa':''}">${head}${esc(plain||'Message text')}</div></div>${v.ch==='SMS'?'':''}`;
+ $('#pv-n').textContent=v.ch+' preview';
+}
+function report(){if(!last)renderQA();const {v,r}=last;const L=[];
+ L.push('CRM Ops Studio · Campaign QA report','Campaign: '+(v.name||'(unnamed)')+' | Channel: '+v.ch+' | Audience: '+(v.aud||'-'),'Score: '+r.score+'/100 ('+rag(r.score)[0]+')','','Deductions:');
+ r.ded.forEach(d=>L.push((d.hit?'  -'+d.pts:'   0')+'  '+d.rule+' — '+d.find));
+ L.push('','Findings:');r.sections.forEach(s=>{s.items.filter(i=>i[0]!=='pass').forEach(i=>{const t=document.createElement('div');t.innerHTML=i[1];L.push('  ['+i[0].toUpperCase()+'] '+s.name+': '+t.textContent)})});
+ L.push('','Checked '+new Date().toLocaleString());return L.join('\n')}
+
+let qt;function qChanged(){clearTimeout(qt);qt=setTimeout(()=>{renderQA();saveDraft()},200)}
+for(const k of QF){const el=$('#q-'+k);el.addEventListener('input',qChanged);el.addEventListener('change',qChanged)}
+$('#q-copy').addEventListener('click',()=>copy(report()));
+$('#exp').addEventListener('click',e=>{const d=$$('#checks details');const openAll=d.some(x=>!x.open);d.forEach(x=>x.open=openAll);e.target.textContent=openAll?'Collapse all':'Expand all'});
+
+// history
+function qHist(){const h=LS.get(K.qh,[]);$('#qh-n').textContent=h.length?h.length+' saved':'';
+ $('#qh').innerHTML=h.length?h.map(e=>{const[,cls]=rag(e.score);return `<li><span class="hs ${cls}">${e.score}</span><div><div class="t">${esc(e.v.name||'(unnamed campaign)')}</div><div class="s">${esc(e.v.ch)} · ${esc(fmtTs(e.ts))}${e.v.aud?' · '+esc(e.v.aud):''}</div></div><div class="acts"><button class="btn sm2" data-load="${e.id}">Load</button><button class="btn sm2 x" data-del="${e.id}" aria-label="Delete">✕</button></div></li>`}).join(''):'<li class="empty" style="display:block">No saved runs yet. Use "Run QA and save to history".</li>'}
+$('#q-save').addEventListener('click',()=>{renderQA();const h=LS.get(K.qh,[]);h.unshift({id:Date.now().toString(36),ts:Date.now(),score:last.r.score,v:last.v});LS.set(K.qh,h.slice(0,50));qHist();toast('Saved to history · score '+last.r.score)});
+$('#qh').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let h=LS.get(K.qh,[]);
+ if(b.dataset.del){h=h.filter(x=>x.id!==b.dataset.del);LS.set(K.qh,h);qHist()}
+ if(b.dataset.load){const x=h.find(x=>x.id===b.dataset.load);if(x){setQ(x.v);toast('Loaded')}}});
+$('#qh-csv').addEventListener('click',()=>{const h=LS.get(K.qh,[]);if(!h.length){toast('No history to copy');return}
+ const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
+ copy(['Date,Campaign,Channel,Score,RAG,Audience'].concat(h.map(e=>[new Date(e.ts).toLocaleString(),e.v.name,e.v.ch,e.score,rag(e.score)[0],e.v.aud].map(q).join(','))).join('\n'))});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('#p-qa').hidden){e.preventDefault();$('#q-save').click()}});
+let armQ=0;$('#qh-clear').addEventListener('click',e=>{if(!LS.get(K.qh,[]).length)return;if(!armQ){armQ=1;e.target.textContent='Click again to confirm';setTimeout(()=>{armQ=0;e.target.textContent='Clear all'},2500);return}LS.set(K.qh,[]);armQ=0;e.target.textContent='Clear all';qHist()});
+function setQ(v){for(const k of QF)$('#q-'+k).value=v[k]??({ch:'Email',mkt:'US'}[k]||'');$('#q-samplenote').hidden=true;renderQA();saveDraft()}
+
+const SAMPLE={name:'20261211_US_EML_PROMO_weekend-savings_v1',mkt:'US',ch:'Email',subj:'Your weekend savings start now',pre:'Stock up on Friday and save.',lp:'',aud:'US Inner Circle members, email opt-in, 21+ age verified',
+body:"<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Your weekend savings start now<\/title><\/head>\n<body style=\"margin:0;padding:0;background:#f7f5f2\">\n<table role=\"presentation\" width=\"600\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#ffffff;font-family:Arial,Helvetica,sans-serif\">\n <tr><td style=\"display:none !important;visibility:hidden;mso-hide:all;font-size:1px;color:#f7f5f2\">Stock up on Friday and save.&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;<\/td><\/tr>\n <tr><td style=\"background:#da291c;padding:18px 24px\"><img src=\"https://res2.em.circlek.com/res/sample/logo_white.png\" alt=\"Circle K\" width=\"140\"><\/td><\/tr>\n <tr><td><a href=\"https://t2.em.circlek.com/r/?id=h00000000-0000-0000-0000-000000000000,c00000,101\"><img src=\"https://res2.em.circlek.com/res/sample/weekend_hero.png\" alt=\"Image Alt Text\" width=\"600\"><\/a><\/td><\/tr>\n <tr><td style=\"padding:24px;color:#222;font-size:16px;line-height:1.5\">\n  <h1 style=\"font-size:26px;margin:0 0 12px\">Skip the Saturday line<\/h1>\n  <p>Grab your weekend supplies before Friday night and save $1 on any tin of nicotine pouches at participating Circle K stores*.<\/p>\n  <p style=\"text-align:center\"><a href=\"https://t2.em.circlek.com/r/?id=h00000000-0000-0000-0000-000000000000,c00000,102\" style=\"background:#da291c;color:#ffffff;padding:12px 22px;text-decoration:none;font-weight:bold\">Find my savings<\/a><\/p>\n  <p>Inner Circle members: every qualifying trip also counts toward your next Visit reward**.<\/p>\n  <p><a href=\"https://circlek-gmap-na.onelink.me/wwPa/2z97li9i\">Open the Circle K app<\/a><\/p>\n <\/td><\/tr>\n <tr><td style=\"background:#1f1f1f;color:#cccccc;padding:20px 24px;font-size:11px;line-height:1.5\">\n  <p><a href=\"https://t2.em.circlek.com/r/?id=h00000000-0000-0000-0000-000000000000,c00000,103\" style=\"color:#fff\">Facebook<\/a> \u00b7 <a href=\"https://t2.em.circlek.com/r/?id=h00000000-0000-0000-0000-000000000000,c00000,104\" style=\"color:#fff\">Instagram<\/a> \u00b7 <a href=\"https://t2.em.circlek.com/r/?id=h00000000-0000-0000-0000-000000000000,c00000,105\" style=\"color:#fff\">Contact Us<\/a> \u00b7 <a href=\"https://t2.em.circlek.com/r/?id=h00000000-0000-0000-0000-000000000000,c00000,106\" style=\"color:#fff\">Unsubscribe<\/a><\/p>\n  <p>*WARNING: This product contains nicotine. Nicotine is an addictive chemical. For adult nicotine consumers 21+ only; age verification required at purchase. Savings vary by store. Valid through 1/5/2027. Void where prohibited. Other restrictions may apply.<\/p>\n  <p>**Qualifying trips and Visit rules are described in the Inner Circle Terms &amp; Conditions. Visits expire six (6) months after they are earned.<\/p>\n  <p>You are receiving this email because you opted in to Circle K marketing emails. Copyright \u00a9 2026 Circle K Stores Inc. All rights reserved.<\/p>\n <\/td><\/tr>\n<\/table>\n<img src=\"https://t2.em.circlek.com/r/?id=h00000000-0000-0000-0000-000000000000,c00000,1\" width=\"1\" height=\"1\" alt=\"\">\n<\/body><\/html>"};
+function fromHtml(h){const t=(h.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1]||'';
+ const m=h.match(/<(td|div|span|p)\b[^>]*(?:class=["'][^"']*preheader[^"']*["'][^>]*|style=["'][^"']*display\s*:\s*none[^"']*["'][^>]*)>([^<]{3,})/i);
+ const clean=x=>x.replace(/&(nbsp|zwnj|#8203|#847|#160|shy);?/gi,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+ return {subj:clean(t),pre:m?clean(m[2]):''}}
+$('#q-auto').addEventListener('click',()=>{const f=fromHtml($('#q-body').value);const got=[];
+ if(f.subj){$('#q-subj').value=f.subj;got.push('subject')}if(f.pre){$('#q-pre').value=f.pre;got.push('preheader')}
+ renderQA();saveDraft();toast(got.length?'Filled '+got.join(' and ')+' from HTML':'No <title> or hidden preheader found')});
+$('#q-body').addEventListener('paste',()=>setTimeout(()=>{if(!$('#q-subj').value.trim()&&!$('#q-pre').value.trim()&&$('#q-ch').value==='Email'){const f=fromHtml($('#q-body').value);if(f.subj)$('#q-subj').value=f.subj;if(f.pre)$('#q-pre').value=f.pre;if(f.subj||f.pre){renderQA();toast('Subject and preheader read from the HTML')}}},50));
+const SAMPLES={Email:SAMPLE,
+ Push:{name:'20261211_US_PSH_PROMO_weekend-deals_v1',mkt:'US',ch:'Push',subj:'Your weekend deals are here',pre:'',body:'Hi {{ first_name | default: "there" }}, Inner Circle members save on snacks and drinks at Circle K this weekend. Open the app to see your deals.',lp:'https://circlek-gmap-na.onelink.me/wwPa/2z97li9i',aud:'US Inner Circle app users with push opt-in'},
+ SMS:{name:'20261211_US_SMS_PROMO_weekend-deals_v1',mkt:'US',ch:'SMS',subj:'',pre:'',body:'Circle K: Inner Circle members save on snacks & drinks this weekend. Valid thru 12/14/2026. Deals: https://www.circlek.com/inner-circle?utm_source=crm&utm_medium=sms&utm_campaign=20261211_us_sms_promo_weekend-deals_v1 Msg & data rates may apply. Reply HELP for help, STOP to opt out.',lp:'',aud:'US Inner Circle members with SMS opt-in'},
+ WhatsApp:{name:'20261211_US_WA_PROMO_weekend-deals_v1',mkt:'US',ch:'WhatsApp',subj:'',pre:'',body:'Hi {{1}}, your Inner Circle weekend deals are live at Circle K: save on snacks and drinks until Sunday.\n\nSee the deals: https://www.circlek.com/inner-circle?utm_source=crm&utm_medium=whatsapp&utm_campaign=20261211_us_wa_promo_weekend-deals_v1\n\nReply STOP to unsubscribe.',lp:'',aud:'US Inner Circle members with WhatsApp opt-in'}};
+$('#q-sample').addEventListener('click',()=>{setQ(SAMPLES[$('#q-ch').value]||SAMPLE);$('#q-samplenote').hidden=false});
+$('#q-clear').addEventListener('click',()=>{setQ({ch:$('#q-ch').value,mkt:$('#q-mkt').value});$('#q-name').focus()});
+
+/* ---------------- Naming + UTM ---------------- */
+const NF=['date','dfmt','mkt','brand','ch','type','desc','seg','ver','sep','case'],UF=['base','src','med','camp','cont','term'];
+const deacc=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function buildName(){
+ const g=k=>$('#n-'+k).value;const sep=g('sep'),inner=sep==='_'?'-':'_',cs=g('case');
+ const part=(v,code)=>{let s=deacc(v).trim().replace(/[^A-Za-z0-9]+/g,inner).replace(/^[-_]+|[-_]+$/g,'');if(!s)return'';return cs==='upper'?s.toUpperCase():cs==='lower'?s.toLowerCase():code?s.toUpperCase():s.toLowerCase()};
+ const d=g('date'),f=g('dfmt');let ds='';
+ if(d&&f!=='none'){const[y,m,dd]=d.split('-');ds=f==='ymd'?y+m+dd:f==='y-m-d'?y+'-'+m+'-'+dd:f==='ymd6'?y.slice(2)+m+dd:y+m}
+ const parts=[ds,part(g('mkt'),1),part(g('brand'),1),part(g('ch'),1),part(g('type'),1),part(g('desc')),part(g('seg')),part(g('ver'))].filter(Boolean);
+ const name=parts.join(sep);const notes=[];
+ if(!g('desc').trim())notes.push(['warn','Add a campaign descriptor, e.g. "winter sale"']);
+ if(!g('mkt').trim())notes.push(['warn','Market code is empty']);
+ if(/[^A-Za-z0-9 ]/.test(deacc(g('desc')))||/[\u0300-\u036f]/.test(g('desc').normalize('NFD')))notes.push(['info','Special characters and accents in the descriptor were replaced']);
+ if(name.length>80)notes.push(['warn','Name is '+name.length+' characters; many tools truncate past 80']);
+ else if(name)notes.push(['pass',name.length+' characters, no spaces or special characters']);
+ return {name,notes};
+}
+const cleanV=s=>deacc(s).trim().toLowerCase().replace(/\s+/g,'_').replace(/[^a-z0-9_.\-]/g,'').replace(/_+/g,'_').replace(/^[_.\-]+|[_.\-]+$/g,'');
+function utmParams(nameOut){
+ const auto=$('#u-clean').checked,notes=[],p=[];
+ if($('#u-sync').checked){$('#u-camp').value=nameOut;}
+ $('#u-camp').readOnly=$('#u-sync').checked;
+ for(const[k,id,req]of[['utm_source','src',1],['utm_medium','med',1],['utm_campaign','camp',1],['utm_content','cont',0],['utm_term','term',0]]){
+  const raw=$('#u-'+id).value;let v=raw.trim();
+  if(!v){if(req)notes.push(['fail',k+' is required']);continue}
+  if(auto){const c=cleanV(v);if(c!==v)notes.push(['info',k+': "'+v+'" cleaned to "'+c+'"']);v=c;if(!v){notes.push(['fail',k+' is empty after cleaning']);continue}}
+  else{if(/\s/.test(v))notes.push(['warn',k+' contains spaces']);if(/[^A-Za-z0-9_.\-]/.test(v))notes.push(['warn',k+' has special characters']);if(/[A-Z]/.test(v))notes.push(['warn',k+' has uppercase (analytics is case-sensitive)'])}
+  p.push([k,v]);}
+ return {p,notes};
+}
+function tagUrl(base,p){
+ let u=base.trim();if(!u)return'';
+ if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(u))u='https://'+u.replace(/^\/+/,'');
+ const hi=u.indexOf('#');const hash=hi>=0?u.slice(hi):'';if(hi>=0)u=u.slice(0,hi);
+ const qi=u.indexOf('?');const path=qi>=0?u.slice(0,qi):u;const q=qi>=0?u.slice(qi+1):'';
+ const keep=q.split('&').filter(kv=>kv&&!/^utm_/i.test(kv));
+ const add=p.map(([k,v])=>k+'='+encodeURIComponent(v));
+ const all=[...keep,...add];return path+(all.length?'?'+all.join('&'):'')+hash;
+}
+function renderUTM(){
+ const n=buildName();$('#n-out').textContent=n.name||'—';
+ $('#n-notes').innerHTML=n.notes.map(x=>`<li>${PILL[x[0]]}<span>${esc(x[1])}</span></li>`).join('');
+ const {p,notes}=utmParams(n.name);const base=$('#u-base').value.trim();
+ if(!base)notes.unshift(['fail','Destination URL is required']);
+ else{if(/^http:\/\//i.test(base))notes.unshift(['warn','Destination uses http; switch to https']);
+  else if(!/^https:\/\//i.test(base))notes.unshift(['info','https:// was added to the destination']);
+  if(PLACEHOLDER.test(base))notes.unshift(['fail','Destination looks like a placeholder']);
+  if(/[?&]utm_/i.test(base))notes.push(['info','Existing utm_ parameters in the destination were replaced']);
+  if(/\s/.test(base))notes.push(['fail','Destination URL contains spaces'])}
+ const med=(p.find(x=>x[0]==='utm_medium')||[])[1];const want={EML:'email',SMS:'sms',PSH:'push',WA:'whatsapp'}[$('#n-ch').value];
+ if(med&&want&&med!==want)notes.push(['warn','utm_medium "'+med+'" does not match the channel ('+want+')']);
+ const url=base?tagUrl(base,p):'';
+ $('#u-out').textContent=url||'Enter a destination URL';
+ $('#u-chips').innerHTML=p.map(([k,v])=>`<span class="chip">${esc(k)}=${esc(v)}</span>`).join('');
+ const ok=!notes.some(x=>x[0]==='fail');
+ if(ok&&url)notes.push(['pass','Ready: source, medium and campaign set with clean values']);
+ $('#u-notes').innerHTML=notes.map(x=>`<li>${PILL[x[0]]}<span>${esc(x[1])}</span></li>`).join('');
+ const op=$('#u-open');if(url&&/^https?:\/\//i.test(url)){op.href=url;op.removeAttribute('aria-disabled');op.style.opacity=''}else{op.href='#';op.setAttribute('aria-disabled','true');op.style.opacity='.5'}
+ const lines=$('#b-in').value.split('\n').map(s=>s.trim()).filter(Boolean);
+ $('#b-out').value=lines.map(l=>tagUrl(l,p)).join('\n');$('#b-n').textContent=lines.length?lines.length+' URL'+(lines.length>1?'s':'')+' tagged':'';
+ return {name:n.name,url,ok};
+}
+let curU={};let ut;
+function uChanged(){clearTimeout(ut);ut=setTimeout(()=>{curU=renderUTM();saveDraft()},120)}
+for(const k of NF)['input','change'].forEach(ev=>$('#n-'+k).addEventListener(ev,uChanged));
+for(const k of UF)$('#u-'+k).addEventListener('input',uChanged);
+['u-clean','u-sync','b-in'].forEach(id=>$('#'+id).addEventListener('input',uChanged));
+['u-clean','u-sync'].forEach(id=>$('#'+id).addEventListener('change',uChanged));
+$('#n-ch').addEventListener('change',()=>{const m={EML:'email',SMS:'sms',PSH:'push',WA:'whatsapp'}[$('#n-ch').value];$('#u-med').value=m;uChanged()});
+$('#n-copy').addEventListener('click',()=>{const n=buildName().name;if(n)copy(n)});
+$('#u-copy').addEventListener('click',()=>{curU=renderUTM();if(curU.url)copy(curU.url);else toast('Enter a destination URL first')});
+$('#b-copy').addEventListener('click',()=>{const v=$('#b-out').value;if(v)copy(v);else toast('Nothing to copy')});
+$('#u-open').addEventListener('click',e=>{if($('#u-open').getAttribute('aria-disabled'))e.preventDefault()});
+$('#u-qa').addEventListener('click',()=>{curU=renderUTM();$('#q-name').value=curU.name;if(curU.url)$('#q-lp').value=curU.url;
+ $('#q-ch').value={EML:'Email',SMS:'SMS',PSH:'Push',WA:'WhatsApp'}[$('#n-ch').value];showTab('qa');renderQA();saveDraft();toast('Name and URL sent to QA checker')});
+const getU=()=>({n:Object.fromEntries(NF.map(k=>[k,$('#n-'+k).value])),u:Object.fromEntries(UF.map(k=>[k,$('#u-'+k).value])),clean:$('#u-clean').checked,sync:$('#u-sync').checked});
+function setU(s){if(!s)return;for(const k of NF)if(s.n&&s.n[k]!=null)$('#n-'+k).value=s.n[k];for(const k of UF)if(s.u&&s.u[k]!=null)$('#u-'+k).value=s.u[k];if(s.clean!=null)$('#u-clean').checked=s.clean;if(s.sync!=null)$('#u-sync').checked=s.sync;curU=renderUTM()}
+function uHist(){const h=LS.get(K.uh,[]);$('#uh-n').textContent=h.length?h.length+' saved':'';
+ $('#uh').innerHTML=h.length?h.map(e=>`<li><span class="hs b-g" style="width:auto;padding:3px 6px;font-size:11px">${esc(e.s.n.ch)}</span><div><div class="t">${esc(e.name||'(no name)')}</div><div class="s url" title="${esc(e.url)}">${esc(short(e.url,110))}</div><div class="s">${esc(fmtTs(e.ts))}</div></div><div class="acts"><button class="btn sm2" data-copy="${e.id}">Copy</button><button class="btn sm2" data-load="${e.id}">Load</button><button class="btn sm2 x" data-del="${e.id}" aria-label="Delete">✕</button></div></li>`).join(''):'<li class="empty" style="display:block">No saved links yet.</li>'}
+$('#u-save').addEventListener('click',()=>{curU=renderUTM();if(!curU.url){toast('Enter a destination URL first');return}const h=LS.get(K.uh,[]);h.unshift({id:Date.now().toString(36),ts:Date.now(),name:curU.name,url:curU.url,s:getU()});LS.set(K.uh,h.slice(0,50));uHist();toast('Saved to history')});
+$('#uh').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let h=LS.get(K.uh,[]);const x=h.find(x=>x.id===(b.dataset.copy||b.dataset.load||b.dataset.del));if(!x)return;
+ if(b.dataset.copy)copy(x.url);if(b.dataset.load){setU(x.s);saveDraft();toast('Loaded')}if(b.dataset.del){LS.set(K.uh,h.filter(y=>y.id!==x.id));uHist()}});
+let armU=0;$('#uh-clear').addEventListener('click',e=>{if(!LS.get(K.uh,[]).length)return;if(!armU){armU=1;e.target.textContent='Click again to confirm';setTimeout(()=>{armU=0;e.target.textContent='Clear all'},2500);return}LS.set(K.uh,[]);armU=0;e.target.textContent='Clear all';uHist()});
+
+/* ---------------- draft persistence + init ---------------- */
+function saveDraft(){LS.set(K.draft,{q:qv(),u:getU()})}
+const dr=LS.get(K.draft,null);
+if(dr&&dr.q){for(const k of QF)if(dr.q[k]!=null)$('#q-'+k).value=dr.q[k]}else{for(const k of QF)$('#q-'+k).value=SAMPLE[k];$('#q-samplenote').hidden=false}
+setU(dr&&dr.u?dr.u:{n:{date:today(),dfmt:'ymd',mkt:'US',brand:'',ch:'EML',type:'PROMO',desc:'Weekend deals',seg:'',ver:'v1',sep:'_',case:'mixed'},u:{base:'https://www.circlek.com/inner-circle',src:'newsletter',med:'email',camp:'',cont:'hero_cta',term:''},clean:true,sync:true});
+if(!$('#n-date').value)$('#n-date').value=today();
+renderQA();curU=renderUTM();qHist();uHist();showTab(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
