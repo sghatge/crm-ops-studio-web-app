@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Circle K CRM Ops Studio</title>
-<meta name="claude:search" content="Circle K CRM Ops Studio for North America (US and Canada) is a browser-only toolkit for CRM campaign QA. The Campaign QA Checker scores an email, push, SMS or WhatsApp message out of 100 for CAN-SPAM and CASL footer compliance, nicotine and alcohol disclaimers, footnotes, offer dates, UTM tagging, personalization fallbacks, links and image alt text, understands Adobe Campaign proof HTML, and shows a fix list and live preview. The UTM and Naming Builder makes campaign names and tagged URLs. Red header, white cards, like a pre-send checklist.">
+<title>Larkspoke Market CRM Ops Studio</title>
+<meta name="claude:search" content="Larkspoke Market CRM Ops Studio for North America (US and Canada) is a browser-only toolkit for CRM campaign QA. The Campaign QA Checker scores an email, push, SMS or WhatsApp message out of 100 for CAN-SPAM and CASL footer compliance, nicotine and alcohol disclaimers, footnotes, offer dates, UTM tagging, personalization fallbacks, links and image alt text, understands Adobe Campaign proof HTML, and shows a fix list and live preview. The UTM and Naming Builder makes campaign names and tagged URLs. Teal header, white cards, like a pre-send checklist.">
 <style>
 /* VOICE: compact ops tool, calm and exact, like an internal pre-send checklist
    IDEA: a pre-flight QA sheet: score, deductions ledger, then line-item findings
    PICTURE: the live score ring with its RAG badge and the deductions ledger beside it
-   COLOUR and TYPE: Circle K red header with an orange stripe, white cards on cool grey, one deep orange accent; red/amber/green only for status. System UI sans, 4 sizes
+   COLOUR and TYPE: teal header with a gold stripe, white cards on cool grey, one teal accent; red/amber/green only for status. System UI sans, 4 sizes
    LAYOUT: two-panel workbench, inputs left, results right; stacks under 900px */
-:root{color-scheme:light;--hd:#da291c;--hd2:#b71f14;--bg:#f1f5f9;--card:#fff;--ln:#e2e8f0;--ln2:#cbd5e1;--ink:#0f172a;--mut:#64748b;--ac:#c2410c;--acbg:#fff7ed;
+:root{color-scheme:light;--hd:#0f5e63;--hd2:#0b4a4e;--bg:#f1f5f9;--card:#fff;--ln:#e2e8f0;--ln2:#cbd5e1;--ink:#0f172a;--mut:#64748b;--ac:#0f766e;--acbg:#f0fdfa;
 --red:#b91c1c;--redbg:#fef2f2;--redln:#fecaca;--amb:#b45309;--ambbg:#fffbeb;--ambln:#fde68a;--grn:#15803d;--grnbg:#f0fdf4;--grnln:#bbf7d0;--inf:#475569;--infbg:#f8fafc}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
-header{background:var(--hd);color:#fff;position:sticky;top:0;z-index:5;border-bottom:3px solid #f58220}
+header{background:var(--hd);color:#fff;position:sticky;top:0;z-index:5;border-bottom:3px solid #e0b84c}
 .tab:focus-visible{outline-color:#fff;outline-offset:-3px}
 .hbar{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:0 max(2vw,14px);min-height:52px;flex-wrap:wrap}
 .brand{font-weight:650;font-size:15px;display:flex;align-items:center;gap:9px;white-space:nowrap}
 .brand i{width:24px;height:24px;border-radius:50%;background:#fff;color:var(--hd);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
 nav{display:flex;gap:2px;align-self:stretch;overflow-x:auto}
-.tab{background:none;border:0;border-bottom:2px solid transparent;color:#fde2df;padding:0 14px;min-height:52px;cursor:pointer;white-space:nowrap;font-weight:550}
+.tab{background:none;border:0;border-bottom:2px solid transparent;color:#d3ecec;padding:0 14px;min-height:52px;cursor:pointer;white-space:nowrap;font-weight:550}
 .tab:hover{color:#fff;background:var(--hd2)}
 .tab[aria-selected=true]{color:#fff;border-bottom-color:#fff}
-.hnote{margin-left:auto;color:#fde2df;font-size:12px;white-space:nowrap}
+.hnote{margin-left:auto;color:#d3ecec;font-size:12px;white-space:nowrap}
 main{max-width:1440px;margin:0 auto;padding:16px max(2vw,14px) 40px}
 .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
 .col{display:grid;gap:16px}
@@ -46,7 +46,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .cnt b{font-weight:600}
 .btn{border:1px solid var(--ln2);background:#fff;border-radius:6px;padding:6px 12px;min-height:34px;cursor:pointer;font-weight:550;font-size:13px;white-space:nowrap}
 .btn:hover{background:#f8fafc;border-color:#94a3b8}
-.btn.pr{background:var(--ac);border-color:var(--ac);color:#fff}.btn.pr:hover{background:#9a3412}
+.btn.pr{background:var(--ac);border-color:var(--ac);color:#fff}.btn.pr:hover{background:#115e59}
 .btn.sm2{padding:3px 8px;min-height:28px;font-size:12px}
 .btn.x{border-color:transparent;color:var(--mut)}.btn.x:hover{color:var(--red);background:var(--redbg)}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
@@ -116,11 +116,11 @@ a.btn{color:var(--ink)}
 /* builder */
 .out{display:flex;gap:8px;align-items:stretch}
 .outv{flex:1;border:1px solid var(--ln2);background:#f8fafc;border-radius:6px;padding:8px 10px;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;word-break:break-all;min-height:38px}
-.outv.big{font-size:14px;font-weight:600;color:#9a3412}
+.outv.big{font-size:14px;font-weight:600;color:#115e59}
 .notes{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:12.5px}
 .notes li{display:flex;gap:8px;align-items:baseline}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--acbg);color:#9a3412;border:1px solid #fed7aa;border-radius:4px;padding:1px 6px}
+.chip{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--acbg);color:#115e59;border:1px solid #99f6e4;border-radius:4px;padding:1px 6px}
 .chk-l{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--ink);margin:0;cursor:pointer}
 .chk-l input{width:16px;height:16px}
 .appr{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;border:1px solid var(--grnln);color:var(--grn);background:var(--grnbg);white-space:nowrap}
@@ -139,7 +139,7 @@ a.btn{color:var(--ink)}
 </head>
 <body>
 <header><div class="hbar">
-  <div class="brand"><i>K</i>Circle K · CRM Ops Studio</div>
+  <div class="brand"><i>L</i>Larkspoke Market · CRM Ops Studio</div>
   <nav role="tablist">
     <button class="tab" role="tab" data-t="qa" id="t-qa">1. Campaign QA Checker</button>
     <button class="tab" role="tab" data-t="utm" id="t-utm">2. UTM + Naming Builder</button>
@@ -157,7 +157,7 @@ a.btn{color:var(--ink)}
       <button class="btn sm2" id="q-sample" title="Loads a sample for the selected channel">Load sample</button>
       <button class="btn sm2" id="q-clear">Clear</button></div></div>
     <div class="cb">
-     <p class="sample" id="q-samplenote" hidden>Sample Circle K North America message for the selected channel. The email sample is an original NA proof-style email with the same issues found in real proofs.</p>
+     <p class="sample" id="q-samplenote" hidden>Sample Larkspoke Market North America message for the selected channel. The email sample is an original NA proof-style email for an invented brand, with common proof issues built in.</p>
      <div class="row">
       <div class="f"><label for="q-name">Campaign name</label><input type="text" id="q-name" autocomplete="off"></div>
       <div class="f"><label for="q-mkt">Market</label><select id="q-mkt"><option value="US">United States</option><option value="CA">Canada</option></select></div>
@@ -256,7 +256,7 @@ a.btn{color:var(--ink)}
    <div class="card">
     <div class="ch"><h3>Bulk link tagger</h3><span class="muted sm">Applies the UTM values on the right to every line</span></div>
     <div class="cb">
-     <div class="f"><label for="b-in">URLs, one per line</label><textarea id="b-in" rows="5" spellcheck="false" placeholder="https://www.circlek.com/inner-circle&#10;https://www.circlek.com/stores?ref=email"></textarea></div>
+     <div class="f"><label for="b-in">URLs, one per line</label><textarea id="b-in" rows="5" spellcheck="false" placeholder="https://www.larkspoke.example/rewards&#10;https://www.larkspoke.example/stores?ref=email"></textarea></div>
      <div class="f"><label for="b-out">Tagged URLs</label><textarea id="b-out" rows="5" readonly spellcheck="false"></textarea></div>
      <div class="acts"><button class="btn" id="b-copy">Copy all</button><span class="muted sm" id="b-n" style="align-self:center"></span></div>
     </div>
@@ -305,13 +305,14 @@ a.btn{color:var(--ink)}
 
 <script>
 {
+const BRAND='Larkspoke Market'; // invented sample brand: change it here to use your own
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const K={draft:'crmops.draft.v3',qh:'crmops.qa.history.v1',uh:'crmops.utm.history.v1',seg:'crmops.segdict.v1'};
 const SEG_APPROVED=[
- {code:'IC-ACT',aud:'Active loyalty members',rule:'Visited in the last 30 days'},
- {code:'IC-LAP90',aud:'Lapsed loyalty members',rule:'No visit in 90 days or more'},
+ {code:'LR-ACT',aud:'Active loyalty members',rule:'Visited in the last 30 days'},
+ {code:'LR-LAP90',aud:'Lapsed loyalty members',rule:'No visit in 90 days or more'},
  {code:'APP-NEW',aud:'New app users',rule:'Installed the app in the last 14 days'},
  {code:'FUEL-HV',aud:'High-value fuel customers',rule:'Top 20% of fuel spend, last 6 months'},
  {code:'AGE21-NIC',aud:'Age-verified nicotine buyers',rule:'21+ verified and opted in to nicotine offers (US)'},
@@ -367,7 +368,7 @@ const RX_ADDR=[/\b\d{1,6}\s+(?:[NSEW]\.?\s+|(?:North|South|East|West)\s+)?(?:[A-
  /\b(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC),?\s+\d{5}(?:-\d{4})?\b/,
  /\b(AB|BC|MB|NB|NL|NS|NT|NU|ON|PE|QC|SK|YT)\b,?\s+[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]\s?\d[ABCEGHJ-NPRSTV-Z]\d\b/,
  /\b(postal address|mailing address|corporate office|p\.?\s?o\.?\s?box)\b/i];
-const RX_APPLINK=/onelink\.me|\.app\.link\b|\.page\.link\b|adj\.st|app\.adjust\.com|\.go\.link\b/i;
+const RX_APPLINK=/onelink\.(?:me|example)|\.app\.link\b|\.page\.link\b|adj\.st|app\.adjust\.com|\.go\.link\b/i;
 const PLACEHOLDER=/^\s*$|^#$|^\[[^\]]*\]$|\[(link|url|cta|insert)[^\]]*\]|example\.(com|org|net)|yourdomain|your-domain|\bdomain\.com|lorem|\btbd\b|xxx|placeholder|insert.?link|^javascript:/i;
 const RX_MIRROR=/\/nl\/jsp\/m\.jsp|MirrorPage|view.?online|web.?version|webview/i;
 const RX_TRACK=/\/r\/\?id=|\/nl\/jsp\/r\.jsp|\/r\.jsp\?|\/ls\/click\?|\/ss\/c\/|\/wf\/click|\/track\/click|\/\/click\.[a-z0-9.-]+\//i;
@@ -512,10 +513,10 @@ function analyze(v){
    if(!/[àâçéèêëîïôûùüÿœ]|\b(votre|vous|nous|avec|pour)\b/i.test(plain))ci.push(['info','No French copy found: Quebec subscribers need a French version']);}
  }else if(v.ch==='SMS'||v.ch==='WhatsApp'){
   const s=RX_STOP.test(plain);ci.push([s?'pass':'fail',s?'Opt-out instruction present (e.g. Reply STOP)':'No opt-out instruction (e.g. "Reply STOP to opt out")']);compBad=!s;
-  if(v.ch==='SMS'){const help=/\bHELP\b/.test(plain),rates=/msg\s*(&|and)\s*data rates|message and data rates/i.test(plain),brand=/^\s*circle\s?k\b/i.test(plain);
+  if(v.ch==='SMS'){const help=/\bHELP\b/.test(plain),rates=/msg\s*(&|and)\s*data rates|message and data rates/i.test(plain),brand=plain.trim().toLowerCase().startsWith(BRAND.toLowerCase());
    ci.push([help?'pass':'warn',help?'HELP instruction present':'Add "Reply HELP for help" (CTIA guidelines)']);
    ci.push([rates?'pass':'warn',rates?'"Msg & data rates may apply" present':'Add "Msg & data rates may apply" (CTIA guidelines)']);
-   ci.push([brand?'pass':'warn',brand?'Message starts with the brand name':'Start the SMS with the brand name, e.g. "Circle K: …"']);}
+   ci.push([brand?'pass':'warn',brand?'Message starts with the brand name':'Start the SMS with the brand name, e.g. "'+BRAND+': …"']);}
   ci.push(['info','Preference center and postal address are not required in '+v.ch]);
  }else ci.push(['info','Push opt-out is handled by device / app settings: no footer required']);
  S('Compliance',ci);
@@ -619,7 +620,7 @@ function renderQA(){
  $('#t-subj').textContent=v.ch==='Push'?'Max 50 chars':'Target 30–60 chars';
  $('#l-body').textContent={Email:'Email HTML or text content',SMS:'SMS text',Push:'Push body text',WhatsApp:'WhatsApp template body'}[v.ch];
  $('#l-lp').textContent={Email:'Landing page URL',SMS:'Landing page URL (link in the SMS)',Push:'Deep link / URL (required)',WhatsApp:'Button / landing page URL'}[v.ch];
- $('#q-lp').placeholder=v.ch==='Push'?'circlek://… or https://':'https://';
+ $('#q-lp').placeholder=v.ch==='Push'?'larkspoke://… or https://':'https://';
  // fix list
  const FIX=['Add the unsubscribe link, preference-center link and postal address (CAN-SPAM; CASL also needs a contact method), plus required disclaimers such as the FDA nicotine warning and 21+. SMS / WhatsApp: add "Reply STOP to opt out".',
   'Add utm_source, utm_medium and utm_campaign to every tracked link. Build them in tab 2 and use the bulk tagger for the rest.',
@@ -627,7 +628,7 @@ function renderQA(){
   v.ch==='Push'?'Write a push title of 50 characters or fewer.':'Write a subject line of 30 to 60 characters.',
   'Write a 40 to 90 character preheader that adds to the subject instead of repeating it.',
   'Add descriptive alt text to every content image (alt="" only for spacers and decoration).',
-  v.ch==='Push'?'Add the deep link (e.g. circlek://…) or https URL, and replace any http:// or placeholder links.':'Replace http:// with https://, and swap placeholders ([LINK], example.com, #) for the final URLs.'];
+  v.ch==='Push'?'Add the deep link (e.g. larkspoke://…) or https URL, and replace any http:// or placeholder links.':'Replace http:// with https://, and swap placeholders ([LINK], example.com, #) for the final URLs.'];
  const gain=hits.reduce((a,d)=>a+d.pts,0);
  $('#fix-n').textContent=hits.length?'+'+gain+' points available':'';
  const fx=$('#fix');fx.className='fix'+(hits.length?'':' none');
@@ -641,7 +642,7 @@ function renderPreview(v){const pv=$('#pv');
   if(pvSrc!==v.body){pvSrc=v.body;f.srcdoc=v.body.trim()?v.body:'<p style="font:14px sans-serif;color:#888;padding:20px">Paste email HTML to preview it.</p>'}
   $('#pv-n').textContent='Rendered email';return}
  pvSrc=null;const plain=stripTags(v.body||'').replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim();
- const head=v.ch==='Push'?`<div class="ap"><span>Circle K</span><span>now</span></div><div class="tt">${esc(v.subj||'Push title')}</div>`:`<div class="ap"><span>${v.ch==='SMS'?'SMS · Circle K':'WhatsApp · Circle K'}</span><span>now</span></div>`;
+ const head=v.ch==='Push'?`<div class="ap"><span>${esc(BRAND)}</span><span>now</span></div><div class="tt">${esc(v.subj||'Push title')}</div>`:`<div class="ap"><span>${v.ch==='SMS'?'SMS · '+esc(BRAND):'WhatsApp · '+esc(BRAND)}</span><span>now</span></div>`;
  pv.innerHTML=`<div class="phone"><div class="bub${v.ch==='WhatsApp'?' wa':''}">${head}${esc(plain||'Message text')}</div></div>${v.ch==='SMS'?'':''}`;
  $('#pv-n').textContent=v.ch+' preview';
 }
@@ -670,8 +671,8 @@ addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('#
 let armQ=0;$('#qh-clear').addEventListener('click',e=>{if(!LS.get(K.qh,[]).length)return;if(!armQ){armQ=1;e.target.textContent='Click again to confirm';setTimeout(()=>{armQ=0;e.target.textContent='Clear all'},2500);return}LS.set(K.qh,[]);armQ=0;e.target.textContent='Clear all';qHist()});
 function setQ(v){for(const k of QF)$('#q-'+k).value=v[k]??({ch:'Email',mkt:'US'}[k]||'');$('#q-samplenote').hidden=true;renderQA();saveDraft()}
 
-const SAMPLE={name:'20261211_US_EML_PROMO_weekend-savings_v1',mkt:'US',ch:'Email',subj:'Your weekend savings start now',pre:'Stock up on Friday and save.',lp:'',aud:'US Inner Circle members, email opt-in, 21+ age verified',
-body:"<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Your weekend savings start now<\/title><\/head>\n<body style=\"margin:0;padding:0;background:#f7f5f2\">\n<table role=\"presentation\" width=\"600\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#ffffff;font-family:Arial,Helvetica,sans-serif\">\n <tr><td style=\"display:none !important;visibility:hidden;mso-hide:all;font-size:1px;color:#f7f5f2\">Stock up on Friday and save.&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;<\/td><\/tr>\n <tr><td style=\"background:#da291c;padding:18px 24px\"><img src=\"https://res2.em.circlek.com/res/sample/logo_white.png\" alt=\"Circle K\" width=\"140\"><\/td><\/tr>\n <tr><td><a href=\"https://t2.em.circlek.com/r/?id=h00000000-0000-0000-0000-000000000000,c00000,101\"><img src=\"https://res2.em.circlek.com/res/sample/weekend_hero.png\" alt=\"Image Alt Text\" width=\"600\"><\/a><\/td><\/tr>\n <tr><td style=\"padding:24px;color:#222;font-size:16px;line-height:1.5\">\n  <h1 style=\"font-size:26px;margin:0 0 12px\">Skip the Saturday line<\/h1>\n  <p>Grab your weekend supplies before Friday night and save $1 on any tin of nicotine pouches at participating Circle K stores*.<\/p>\n  <p style=\"text-align:center\"><a href=\"https://t2.em.circlek.com/r/?id=h00000000-0000-0000-0000-000000000000,c00000,102\" style=\"background:#da291c;color:#ffffff;padding:12px 22px;text-decoration:none;font-weight:bold\">Find my savings<\/a><\/p>\n  <p>Inner Circle members: every qualifying trip also counts toward your next Visit reward**.<\/p>\n  <p><a href=\"https://circlek-gmap-na.onelink.me/wwPa/2z97li9i\">Open the Circle K app<\/a><\/p>\n <\/td><\/tr>\n <tr><td style=\"background:#1f1f1f;color:#cccccc;padding:20px 24px;font-size:11px;line-height:1.5\">\n  <p><a href=\"https://t2.em.circlek.com/r/?id=h00000000-0000-0000-0000-000000000000,c00000,103\" style=\"color:#fff\">Facebook<\/a> \u00b7 <a href=\"https://t2.em.circlek.com/r/?id=h00000000-0000-0000-0000-000000000000,c00000,104\" style=\"color:#fff\">Instagram<\/a> \u00b7 <a href=\"https://t2.em.circlek.com/r/?id=h00000000-0000-0000-0000-000000000000,c00000,105\" style=\"color:#fff\">Contact Us<\/a> \u00b7 <a href=\"https://t2.em.circlek.com/r/?id=h00000000-0000-0000-0000-000000000000,c00000,106\" style=\"color:#fff\">Unsubscribe<\/a><\/p>\n  <p>*WARNING: This product contains nicotine. Nicotine is an addictive chemical. For adult nicotine consumers 21+ only; age verification required at purchase. Savings vary by store. Valid through 1/5/2027. Void where prohibited. Other restrictions may apply.<\/p>\n  <p>**Qualifying trips and Visit rules are described in the Inner Circle Terms &amp; Conditions. Visits expire six (6) months after they are earned.<\/p>\n  <p>You are receiving this email because you opted in to Circle K marketing emails. Copyright \u00a9 2026 Circle K Stores Inc. All rights reserved.<\/p>\n <\/td><\/tr>\n<\/table>\n<img src=\"https://t2.em.circlek.com/r/?id=h00000000-0000-0000-0000-000000000000,c00000,1\" width=\"1\" height=\"1\" alt=\"\">\n<\/body><\/html>"};
+const SAMPLE={name:'20261211_US_EML_PROMO_weekend-savings_v1',mkt:'US',ch:'Email',subj:'Your weekend savings start now',pre:'Member offers, Friday to Sunday.',lp:'',aud:'US Larkspoke Rewards members, email opt-in, 21+ age verified',
+body:"<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Your weekend savings start now<\/title><\/head>\n<body style=\"margin:0;padding:0;background:#f7f5f2\">\n<table role=\"presentation\" width=\"600\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#ffffff;font-family:Arial,Helvetica,sans-serif\">\n <tr><td style=\"display:none !important;visibility:hidden;mso-hide:all;font-size:1px;color:#f7f5f2\">Member offers, Friday to Sunday.&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;<\/td><\/tr>\n <tr><td style=\"background:#0f5e63;padding:18px 24px\"><img src=\"https://img.larkspoke.example/res/sample/logo_white.png\" alt=\"Larkspoke Market\" width=\"140\"><\/td><\/tr>\n <tr><td><a href=\"https://t.larkspoke.example/r/?id=h00000000-0000-0000-0000-000000000000,c00000,101\"><img src=\"https://img.larkspoke.example/res/sample/weekend_hero.png\" alt=\"Image Alt Text\" width=\"600\"><\/a><\/td><\/tr>\n <tr><td style=\"padding:24px;color:#222;font-size:16px;line-height:1.5\">\n  <h1 style=\"font-size:26px;margin:0 0 12px\">Weekend errands, sorted<\/h1>\n  <p>Sample offer: save $2 on any tin of nicotine pouches at participating Larkspoke Market stores*.<\/p>\n  <p style=\"text-align:center\"><a href=\"https://t.larkspoke.example/r/?id=h00000000-0000-0000-0000-000000000000,c00000,102\" style=\"background:#0f5e63;color:#ffffff;padding:12px 22px;text-decoration:none;font-weight:bold\">Find my savings<\/a><\/p>\n  <p>Larkspoke Rewards members: every sample purchase also earns points**.<\/p>\n  <p><a href=\"https://larkspoke.onelink.example/app\">Open the Larkspoke Market app<\/a><\/p>\n <\/td><\/tr>\n <tr><td style=\"background:#1f1f1f;color:#cccccc;padding:20px 24px;font-size:11px;line-height:1.5\">\n  <p><a href=\"https://t.larkspoke.example/r/?id=h00000000-0000-0000-0000-000000000000,c00000,103\" style=\"color:#fff\">Facebook<\/a> \u00b7 <a href=\"https://t.larkspoke.example/r/?id=h00000000-0000-0000-0000-000000000000,c00000,104\" style=\"color:#fff\">Instagram<\/a> \u00b7 <a href=\"https://t.larkspoke.example/r/?id=h00000000-0000-0000-0000-000000000000,c00000,105\" style=\"color:#fff\">Contact Us<\/a> \u00b7 <a href=\"https://t.larkspoke.example/r/?id=h00000000-0000-0000-0000-000000000000,c00000,106\" style=\"color:#fff\">Unsubscribe<\/a><\/p>\n  <p>*WARNING: This product contains nicotine. Nicotine is an addictive chemical. For adult nicotine consumers 21+ only; age verification required at purchase. Savings vary by store. Valid through 1/5/2027. Void where prohibited. Other restrictions may apply.<\/p>\n  <p>**Points rules are described in the Larkspoke Rewards sample terms.<\/p>\n  <p>You are receiving this email because you opted in to Larkspoke Market marketing emails. Copyright \u00a9 2026 Larkspoke Market (fictional) All rights reserved.<\/p>\n <\/td><\/tr>\n<\/table>\n<img src=\"https://t.larkspoke.example/r/?id=h00000000-0000-0000-0000-000000000000,c00000,1\" width=\"1\" height=\"1\" alt=\"\">\n<\/body><\/html>"};
 function fromHtml(h){const t=(h.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1]||'';
  const m=h.match(/<(td|div|span|p)\b[^>]*(?:class=["'][^"']*preheader[^"']*["'][^>]*|style=["'][^"']*display\s*:\s*none[^"']*["'][^>]*)>([^<]{3,})/i);
  const clean=x=>x.replace(/&(nbsp|zwnj|#8203|#847|#160|shy);?/gi,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
@@ -681,9 +682,9 @@ $('#q-auto').addEventListener('click',()=>{const f=fromHtml($('#q-body').value);
  renderQA();saveDraft();toast(got.length?'Filled '+got.join(' and ')+' from HTML':'No <title> or hidden preheader found')});
 $('#q-body').addEventListener('paste',()=>setTimeout(()=>{if(!$('#q-subj').value.trim()&&!$('#q-pre').value.trim()&&$('#q-ch').value==='Email'){const f=fromHtml($('#q-body').value);if(f.subj)$('#q-subj').value=f.subj;if(f.pre)$('#q-pre').value=f.pre;if(f.subj||f.pre){renderQA();toast('Subject and preheader read from the HTML')}}},50));
 const SAMPLES={Email:SAMPLE,
- Push:{name:'20261211_US_PSH_PROMO_weekend-deals_v1',mkt:'US',ch:'Push',subj:'Your weekend deals are here',pre:'',body:'Hi {{ first_name | default: "there" }}, Inner Circle members save on snacks and drinks at Circle K this weekend. Open the app to see your deals.',lp:'https://circlek-gmap-na.onelink.me/wwPa/2z97li9i',aud:'US Inner Circle app users with push opt-in'},
- SMS:{name:'20261211_US_SMS_PROMO_weekend-deals_v1',mkt:'US',ch:'SMS',subj:'',pre:'',body:'Circle K: Inner Circle members save on snacks & drinks this weekend. Valid thru 12/14/2026. Deals: https://www.circlek.com/inner-circle?utm_source=crm&utm_medium=sms&utm_campaign=20261211_us_sms_promo_weekend-deals_v1 Msg & data rates may apply. Reply HELP for help, STOP to opt out.',lp:'',aud:'US Inner Circle members with SMS opt-in'},
- WhatsApp:{name:'20261211_US_WA_PROMO_weekend-deals_v1',mkt:'US',ch:'WhatsApp',subj:'',pre:'',body:'Hi {{1}}, your Inner Circle weekend deals are live at Circle K: save on snacks and drinks until Sunday.\n\nSee the deals: https://www.circlek.com/inner-circle?utm_source=crm&utm_medium=whatsapp&utm_campaign=20261211_us_wa_promo_weekend-deals_v1\n\nReply STOP to unsubscribe.',lp:'',aud:'US Inner Circle members with WhatsApp opt-in'}};
+ Push:{name:'20261211_US_PSH_PROMO_weekend-deals_v1',mkt:'US',ch:'Push',subj:'Your weekend deals are here',pre:'',body:'Hi {{ first_name | default: "there" }}, Larkspoke Rewards members save on snacks and drinks at Larkspoke Market this weekend. Open the app to see your deals.',lp:'https://larkspoke.onelink.example/app',aud:'US Larkspoke Rewards app users with push opt-in'},
+ SMS:{name:'20261211_US_SMS_PROMO_weekend-deals_v1',mkt:'US',ch:'SMS',subj:'',pre:'',body:'Larkspoke Market: Larkspoke Rewards members save on snacks & drinks this weekend. Valid thru 12/14/2026. Deals: https://www.larkspoke.example/rewards?utm_source=crm&utm_medium=sms&utm_campaign=20261211_us_sms_promo_weekend-deals_v1 Msg & data rates may apply. Reply HELP for help, STOP to opt out.',lp:'',aud:'US Larkspoke Rewards members with SMS opt-in'},
+ WhatsApp:{name:'20261211_US_WA_PROMO_weekend-deals_v1',mkt:'US',ch:'WhatsApp',subj:'',pre:'',body:'Hi {{1}}, your Larkspoke Rewards weekend deals are live at Larkspoke Market: save on snacks and drinks until Sunday.\n\nSee the deals: https://www.larkspoke.example/rewards?utm_source=crm&utm_medium=whatsapp&utm_campaign=20261211_us_wa_promo_weekend-deals_v1\n\nReply STOP to unsubscribe.',lp:'',aud:'US Larkspoke Rewards members with WhatsApp opt-in'}};
 $('#q-sample').addEventListener('click',()=>{setQ(SAMPLES[$('#q-ch').value]||SAMPLE);$('#q-samplenote').hidden=false});
 $('#q-clear').addEventListener('click',()=>{setQ({ch:$('#q-ch').value,mkt:$('#q-mkt').value});$('#q-name').focus()});
 
@@ -792,7 +793,7 @@ let armU=0;$('#uh-clear').addEventListener('click',e=>{if(!LS.get(K.uh,[]).lengt
 function saveDraft(){LS.set(K.draft,{q:qv(),u:getU()})}
 const dr=LS.get(K.draft,null);
 if(dr&&dr.q){for(const k of QF)if(dr.q[k]!=null)$('#q-'+k).value=dr.q[k]}else{for(const k of QF)$('#q-'+k).value=SAMPLE[k];$('#q-samplenote').hidden=false}
-setU(dr&&dr.u?dr.u:{n:{date:today(),dfmt:'ymd',mkt:'US',brand:'',ch:'EML',type:'PROMO',desc:'Weekend deals',seg:'',ver:'v1',sep:'_',case:'mixed'},u:{base:'https://www.circlek.com/inner-circle',src:'crm',med:'email',camp:'',cont:'hero_cta',term:''},clean:true,sync:true});
+setU(dr&&dr.u?dr.u:{n:{date:today(),dfmt:'ymd',mkt:'US',brand:'',ch:'EML',type:'PROMO',desc:'Weekend deals',seg:'',ver:'v1',sep:'_',case:'mixed'},u:{base:'https://www.larkspoke.example/rewards',src:'crm',med:'email',camp:'',cont:'hero_cta',term:''},clean:true,sync:true});
 if(!$('#n-date').value)$('#n-date').value=today();
 segTable();renderQA();curU=renderUTM();qHist();uHist();showTab(location.hash.slice(1));
 }
