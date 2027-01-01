@@ -1,4 +1,4 @@
-# CRM Ops Studio (Circle K, North America)
+# CRM Ops Studio (North America)
 
 A single-page web app for checking CRM campaigns before they go out. Everything runs in the browser: there is no backend, it works offline once loaded, and history is saved in the browser's `localStorage`.
 
@@ -34,5 +34,7 @@ Results include a fix list, a live preview, a copyable report and a history that
 Builds campaign names (date, market, brand, channel, type, name, segment, version), cleans UTM values, tags single URLs or a list of URLs, and keeps a history. "Send to QA checker" copies the name and URL into tab 1.
 
 ## Sample content
+
+**Larkspoke Market is an invented retail brand.** Its name, logo, colours, offers, segment codes and links are sample data, and the links use the reserved `.example` domain so they never open a real site. To use your own brand name, change `BRAND` near the top of the script in `index.html`.
 
 The built-in samples are illustrative. The email sample is an original proof-style email written to show typical findings; it is not a real send, and its tracking IDs are zeros.

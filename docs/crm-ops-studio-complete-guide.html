@@ -3,41 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Circle K CRM Ops Studio complete guide</title>
-<meta name="claude:search" content="A branded end-to-end standard operating procedure for running a CRM campaign, laid out as 26 lettered steps from A to Z across six phases: plan, name and tag links, build the message, quality check, proof and send, and measure and share results. Includes reference tables for each screen of the campaign QA and link-building tool, scoring rules, regional notes, troubleshooting and a glossary. Red and white document layout with status labels.">
+<title>Larkspoke Market CRM Ops Studio complete guide</title>
+<meta name="claude:search" content="A sample-branded end-to-end standard operating procedure for running a CRM campaign, laid out as 26 lettered steps from A to Z across six phases: plan, name and tag links, build the message, quality check, proof and send, and measure and share results. Includes reference tables for each screen of the campaign QA and link-building tool, scoring rules, regional notes, troubleshooting and a glossary. Teal and white document layout with status labels.">
 <style>
 /* VOICE: plain, standard operating procedure; calm and exact
    IDEA: a controlled brand document: control block, numbered sections, status stickers
    PICTURE: the colour-coded URL anatomy, each part labelled with what it answers
-   COLOUR and TYPE: working red #CF2A0E, ink #1B1B1B, white and #FAF8F7 cards; Arial / Aptos fallback stack
+   COLOUR and TYPE: teal #0F5E63, ink #1B1B1B, white and #FAF8F7 cards; Arial / Aptos fallback stack
    LAYOUT: single 900px reading column, section links row, tables that stack on phones */
-:root{color-scheme:light;--red:#CF2A0E;--ink:#1B1B1B;--ink2:#5B5B5B;--card:#FAF8F7;--ln:#E6E2DF;--org:#F58220;
+:root{color-scheme:light;--brand:#0F5E63;--ink:#1B1B1B;--ink2:#5B5B5B;--card:#FAF8F7;--ln:#E6E2DF;--org:#E0B84C;
 --c1:#0C447C;--c1b:#E8F1FB;--c2:#7A2E0E;--c2b:#FDEBE5;--c3:#1F5F3A;--c3b:#E5F3EA;--c4:#5B3A8C;--c4b:#F0EAF8;--c5:#633806;--c5b:#FFF1DE}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Arial,Aptos,sans-serif;overflow-x:clip}
-.top{background:var(--red);color:#fff;border-bottom:4px solid var(--org)}
+.top{background:var(--brand);color:#fff;border-bottom:4px solid var(--org)}
 .top .in,.wrap{max-width:920px;margin:0 auto;padding:0 max(4vw,16px)}
 .top .in{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
 .logo{display:block;height:40px;width:auto}
 .bl{font-weight:700;font-size:15px;padding-left:16px;border-left:1px solid rgba(255,255,255,.5)}
 h1{font-size:clamp(28px,4.5vw,40px);line-height:1.1;margin:28px 0 10px;text-wrap:balance}
 .lede{font-size:18px;color:var(--ink2);max-width:62ch;margin:0 0 20px}
-h2{font-size:24px;line-height:1.2;margin:44px 0 12px;padding-top:14px;border-top:2px solid var(--red)}
+h2{font-size:24px;line-height:1.2;margin:44px 0 12px;padding-top:14px;border-top:2px solid var(--brand)}
 h3{font-size:18px;margin:28px 0 8px}
 p,li{max-width:70ch}
-a{color:var(--red)}
+a{color:var(--brand)}
 .ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border:1px solid var(--ln);border-radius:6px;overflow:hidden;font-size:13px;margin:8px 0 18px}
 .ctrl div{padding:9px 12px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);background:var(--card)}
 .ctrl b{display:block;color:var(--ink2);font-size:12px;font-weight:700}
 .nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin-bottom:6px}
 .nav a{flex:none;font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--ln);border-radius:4px;padding:6px 10px;background:#fff}
-.nav a:hover{border-color:var(--red);color:var(--red)}
+.nav a:hover{border-color:var(--brand);color:var(--brand)}
 .st{display:inline-block;font-size:12px;font-weight:700;line-height:1.4;padding:1px 7px;border-radius:4px;border:1px solid;white-space:nowrap;vertical-align:1px}
 .s-src{background:#E8F1FB;color:#0C447C;border-color:#B8D3F0}
 .s-val{background:#FFF1DE;color:#633806;border-color:#F2D3A6}
 .s-rec{background:#ECECEC;color:#2C2C2C;border-color:#D2D2D2}
-.s-gate{background:var(--red);color:#fff;border-color:var(--red)}
+.s-gate{background:var(--brand);color:#fff;border-color:var(--brand)}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:6px;padding:14px 16px;margin:14px 0}
 .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
 .three .card{margin:0}
@@ -45,8 +45,8 @@ a{color:var(--red)}
 .three p{margin:0;font-size:15px}
 /* flow */
 .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0;counter-reset:f}
-.flow div{border:1px solid var(--ln);border-top:4px solid var(--red);border-radius:6px;padding:10px;background:#fff;font-size:14px;position:relative}
-.flow div::before{counter-increment:f;content:counter(f);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:700;margin-bottom:6px}
+.flow div{border:1px solid var(--ln);border-top:4px solid var(--brand);border-radius:6px;padding:10px;background:#fff;font-size:14px;position:relative}
+.flow div::before{counter-increment:f;content:counter(f);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:700;margin-bottom:6px}
 .flow b{display:block;font-size:15px}
 /* url anatomy */
 .url{font:14px/1.9 Consolas,"Courier New",monospace;background:#fff;border:1px solid var(--ln);border-radius:6px;padding:14px;overflow-wrap:anywhere;word-break:break-all}
@@ -59,7 +59,7 @@ a{color:var(--red)}
 .name{display:flex;flex-wrap:wrap;gap:4px;font:14px Consolas,"Courier New",monospace;margin:10px 0}
 .name span{border:1px solid var(--ln);border-radius:4px;padding:6px 8px;background:#fff;text-align:center}
 .name small{display:block;font:11px Arial,sans-serif;color:var(--ink2)}
-.name .seg{border-color:var(--red);background:#FDEBE5}
+.name .seg{border-color:var(--brand);background:#E3F1F1}
 /* tables */
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
@@ -70,16 +70,16 @@ code{font:13px Consolas,"Courier New",monospace;background:#F3F0EE;padding:1px 4
 /* bars */
 .bars{display:grid;gap:8px;margin:12px 0}
 .bar{display:grid;grid-template-columns:9em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px}
-.bar i{display:block;height:18px;background:var(--red);border-radius:3px}
-.bar i.lo{background:#E9A08F}
+.bar i{display:block;height:18px;background:var(--brand);border-radius:3px}
+.bar i.lo{background:#8FBFC1}
 .bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
 .check{list-style:none;padding:0;margin:10px 0}
 .check li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--ln)}
 .check li>.st{align-self:start;justify-self:start}
 .copy{position:relative}
 .copy pre{white-space:pre-wrap;background:#fff;border:1px solid var(--ln);border-radius:6px;padding:14px;font:14px/1.5 Consolas,"Courier New",monospace;margin:8px 0}
-.btn{font:13px Arial,sans-serif;font-weight:700;border:1px solid var(--red);color:var(--red);background:#fff;border-radius:4px;padding:6px 12px;min-height:34px;cursor:pointer}
-.btn:hover{background:var(--red);color:#fff}
+.btn{font:13px Arial,sans-serif;font-weight:700;border:1px solid var(--brand);color:var(--brand);background:#fff;border-radius:4px;padding:6px 12px;min-height:34px;cursor:pointer}
+.btn:hover{background:var(--brand);color:#fff}
 .btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .sample{font-size:13px;color:var(--ink2)}
 footer{margin:48px 0 32px;padding-top:14px;border-top:1px solid var(--ln);font-size:13px;color:var(--ink2)}
@@ -90,7 +90,7 @@ footer{margin:48px 0 32px;padding-top:14px;border-top:1px solid var(--ln);font-s
 .steps{list-style:none;padding:0;margin:14px 0}
 .steps>li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--ln);scroll-margin-top:16px}
 .steps>li:last-child{border-bottom:0}
-.sl{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:18px}
+.sl{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:18px}
 .steps h3{margin:6px 0 6px}
 .steps p,.steps ul{margin:6px 0}
 .bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
@@ -103,13 +103,13 @@ footer{margin:48px 0 32px;padding-top:14px;border-top:1px solid var(--ln);font-s
 </head>
 <body>
 <header class="top"><div class="in">
- <img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAABfCAYAAADF7V10AAAABGdBTUEAALGPC/xhBQAACklpQ0NQc1JHQiBJRUM2MTk2Ni0yLjEAAEiJnVN3WJP3Fj7f92UPVkLY8LGXbIEAIiOsCMgQWaIQkgBhhBASQMWFiApWFBURnEhVxILVCkidiOKgKLhnQYqIWotVXDjuH9yntX167+3t+9f7vOec5/zOec8PgBESJpHmomoAOVKFPDrYH49PSMTJvYACFUjgBCAQ5svCZwXFAADwA3l4fnSwP/wBr28AAgBw1S4kEsfh/4O6UCZXACCRAOAiEucLAZBSAMguVMgUAMgYALBTs2QKAJQAAGx5fEIiAKoNAOz0ST4FANipk9wXANiiHKkIAI0BAJkoRyQCQLsAYFWBUiwCwMIAoKxAIi4EwK4BgFm2MkcCgL0FAHaOWJAPQGAAgJlCLMwAIDgCAEMeE80DIEwDoDDSv+CpX3CFuEgBAMDLlc2XS9IzFLiV0Bp38vDg4iHiwmyxQmEXKRBmCeQinJebIxNI5wNMzgwAABr50cH+OD+Q5+bk4eZm52zv9MWi/mvwbyI+IfHf/ryMAgQAEE7P79pf5eXWA3DHAbB1v2upWwDaVgBo3/ldM9sJoFoK0Hr5i3k4/EAenqFQyDwdHAoLC+0lYqG9MOOLPv8z4W/gi372/EAe/tt68ABxmkCZrcCjg/1xYW52rlKO58sEQjFu9+cj/seFf/2OKdHiNLFcLBWK8ViJuFAiTcd5uVKRRCHJleIS6X8y8R+W/QmTdw0ArIZPwE62B7XLbMB+7gECiw5Y0nYAQH7zLYwaC5EAEGc0Mnn3AACTv/mPQCsBAM2XpOMAALzoGFyolBdMxggAAESggSqwQQcMwRSswA6cwR28wBcCYQZEQAwkwDwQQgbkgBwKoRiWQRlUwDrYBLWwAxqgEZrhELTBMTgN5+ASXIHrcBcGYBiewhi8hgkEQcgIE2EhOogRYo7YIs4IF5mOBCJhSDSSgKQg6YgUUSLFyHKkAqlCapFdSCPyLXIUOY1cQPqQ28ggMor8irxHMZSBslED1AJ1QLmoHxqKxqBz0XQ0D12AlqJr0Rq0Hj2AtqKn0UvodXQAfYqOY4DRMQ5mjNlhXIyHRWCJWBomxxZj5Vg1Vo81Yx1YN3YVG8CeYe8IJAKLgBPsCF6EEMJsgpCQR1hMWEOoJewjtBK6CFcJg4Qxwicik6hPtCV6EvnEeGI6sZBYRqwm7iEeIZ4lXicOE1+TSCQOyZLkTgohJZAySQtJa0jbSC2kU6Q+0hBpnEwm65Btyd7kCLKArCCXkbeQD5BPkvvJw+S3FDrFiOJMCaIkUqSUEko1ZT/lBKWfMkKZoKpRzame1AiqiDqfWkltoHZQL1OHqRM0dZolzZsWQ8ukLaPV0JppZ2n3aC/pdLoJ3YMeRZfQl9Jr6Afp5+mD9HcMDYYNg8dIYigZaxl7GacYtxkvmUymBdOXmchUMNcyG5lnmA+Yb1VYKvYqfBWRyhKVOpVWlX6V56pUVXNVP9V5qgtUq1UPq15WfaZGVbNQ46kJ1Bar1akdVbupNq7OUndSj1DPUV+jvl/9gvpjDbKGhUaghkijVGO3xhmNIRbGMmXxWELWclYD6yxrmE1iW7L57Ex2Bfsbdi97TFNDc6pmrGaRZp3mcc0BDsax4PA52ZxKziHODc57LQMtPy2x1mqtZq1+rTfaetq+2mLtcu0W7eva73VwnUCdLJ31Om0693UJuja6UbqFutt1z+o+02PreekJ9cr1Dund0Uf1bfSj9Rfq79bv0R83MDQINpAZbDE4Y/DMkGPoa5hpuNHwhOGoEctoupHEaKPRSaMnuCbuh2fjNXgXPmasbxxirDTeZdxrPGFiaTLbpMSkxeS+Kc2Ua5pmutG003TMzMgs3KzYrMnsjjnVnGueYb7ZvNv8jYWlRZzFSos2i8eW2pZ8ywWWTZb3rJhWPlZ5VvVW16xJ1lzrLOtt1ldsUBtXmwybOpvLtqitm63Edptt3xTiFI8p0in1U27aMez87ArsmuwG7Tn2YfYl9m32zx3MHBId1jt0O3xydHXMdmxwvOuk4TTDqcSpw+lXZxtnoXOd8zUXpkuQyxKXdpcXU22niqdun3rLleUa7rrStdP1o5u7m9yt2W3U3cw9xX2r+00umxvJXcM970H08PdY4nHM452nm6fC85DnL152Xlle+70eT7OcJp7WMG3I28Rb4L3Le2A6Pj1l+s7pAz7GPgKfep+Hvqa+It89viN+1n6Zfgf8nvs7+sv9j/i/4XnyFvFOBWABwQHlAb2BGoGzA2sDHwSZBKUHNQWNBbsGLww+FUIMCQ1ZH3KTb8AX8hv5YzPcZyya0RXKCJ0VWhv6MMwmTB7WEY6GzwjfEH5vpvlM6cy2CIjgR2yIuB9pGZkX+X0UKSoyqi7qUbRTdHF09yzWrORZ+2e9jvGPqYy5O9tqtnJ2Z6xqbFJsY+ybuIC4qriBeIf4RfGXEnQTJAntieTE2MQ9ieNzAudsmjOc5JpUlnRjruXcorkX5unOy553PFk1WZB8OIWYEpeyP+WDIEJQLxhP5aduTR0T8oSbhU9FvqKNolGxt7hKPJLmnVaV9jjdO31D+miGT0Z1xjMJT1IreZEZkrkj801WRNberM/ZcdktOZSclJyjUg1plrQr1zC3KLdPZisrkw3keeZtyhuTh8r35CP5c/PbFWyFTNGjtFKuUA4WTC+oK3hbGFt4uEi9SFrUM99m/ur5IwuCFny9kLBQuLCz2Lh4WfHgIr9FuxYji1MXdy4xXVK6ZHhp8NJ9y2jLspb9UOJYUlXyannc8o5Sg9KlpUMrglc0lamUycturvRauWMVYZVkVe9ql9VbVn8qF5VfrHCsqK74sEa45uJXTl/VfPV5bdra3kq3yu3rSOuk626s91m/r0q9akHV0IbwDa0b8Y3lG19tSt50oXpq9Y7NtM3KzQM1YTXtW8y2rNvyoTaj9nqdf13LVv2tq7e+2Sba1r/dd3vzDoMdFTve75TsvLUreFdrvUV99W7S7oLdjxpiG7q/5n7duEd3T8Wej3ulewf2Re/ranRvbNyvv7+yCW1SNo0eSDpw5ZuAb9qb7Zp3tXBaKg7CQeXBJ9+mfHvjUOihzsPcw83fmX+39QjrSHkr0jq/dawto22gPaG97+iMo50dXh1Hvrf/fu8x42N1xzWPV56gnSg98fnkgpPjp2Snnp1OPz3Umdx590z8mWtdUV29Z0PPnj8XdO5Mt1/3yfPe549d8Lxw9CL3Ytslt0utPa49R35w/eFIr1tv62X3y+1XPK509E3rO9Hv03/6asDVc9f41y5dn3m978bsG7duJt0cuCW69fh29u0XdwruTNxdeo94r/y+2v3qB/oP6n+0/rFlwG3g+GDAYM/DWQ/vDgmHnv6U/9OH4dJHzEfVI0YjjY+dHx8bDRq98mTOk+GnsqcTz8p+Vv9563Or59/94vtLz1j82PAL+YvPv655qfNy76uprzrHI8cfvM55PfGm/K3O233vuO+638e9H5ko/ED+UPPR+mPHp9BP9z7nfP78L/eE8/stRzjPAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAJcEhZcwAALiMAAC4jAXilP3YAABCDSURBVHic7Z3RdeO4DoZ/3rPvV7eCVSpYpYJRKlingnEqWKeCZCpItgJ7K4inAmsqiLaCaCsYbQW4D4RjxZFtiQRFycZ3zpwkHguEJQuEQBAwRARFURRlfPwntgKKoihKO79sfzHGxNRDUZQLhIhSACmAnF/6wj8TAFnLIRX/2/7+D4ASQGWMKcUVjMQ2smHef1EDrShKYNggz2ANcQ5riCUpAPwAUBhjCmHZg6EGWlGUQSCiDMBXWMOcDjh0DWAN4LsxZj3guN68rw0SEXShUFEUSYgoIaI5Eb3SOPhJRE9kPfjRQ1u7TGqgFUURgqxhfmSDOFZeiCiPfa6OQWqgFUWRgqZhmPfZ0Eg9alIDrSiKBGRDGT+jmVl/nogoiX0emxDbZV0kVBTFCbLe5xK7FLkpUwO4G8ti4tYu60YVRVF6Q0QzAK84D+MM2HS/FyJajsmbVg9aUZReENESwDy2HgEpYb3pMpYCpHnQiqL0gT3LDdp3+J0bNSKGPDTEoShKZ8huNrkU4wzsQh7zmEr8cvotiqJcMg3jnMTVJApLIoIxZhVjcPWgFUU5yIUb5y3LWJ60xqAVRWmF0+hecdnGucndUJ60xqAVRTkILwi+QI1zkyWnFw6GetCKonyCiDY4nxxnSWoAN6FT8NSDVhSlFSJ6hBrnQySwnnQyxGDqQSuK8g7ZKm+b2HpMgJUx5i6U8EE2qtCunU2Gw7GsAkB9Tu1qzgH2EDIcbj0E2B1X9ZQ7Vyg7+Jq/Ytii+lPmNtRGliAGmnbtbH7HcaPcRo1du5q1Maby1GWO/l+0Vdu4/MgnTQEAYzFufHPOsGtFlPYUUcJ+pr98J1vHayfe4oi9yVxSpgODtW4ioicACyFxhcexCfw3xPiMvyXBcT1qAFfGmPqUoJbvdGWMWbFtWW/vmcZ37nF7oFe5UQrXOWHjk3vIx/clPyArNK9ki7TMaOBCLUSUky1gLskbES1cPwu5XbtH2TNjJ2bBc+KK+Oc68FlzSaUj6/IidE6WHcZ66ihrTrvv0yOxbeO/N433vW1PIfnWg6ZhCnS/kUNqC03LQDf5SfaLkTldlO7nJ6fdlyHkZ3mknoaa1EA3Ef9cBz7rRlJpT118DPQbCTg5ZA1qV9Iecmn/b7L3yYysU/N+ConILYuDT+AbgAeEz5NMYffEb/qciAmTwFYKeyXr2aaSwokoJTtjbxA+1pjAfkdeaeQthi4Zst5cHlkNKe66hByOQdY56uQZM0uf8QD8yeM9AFg1/6OXgSYbznjCMDf3PjnsjT4feNyYzCD4mVlOjBq+KYANdXwcVAbnIbYCQnwTitcv0c/xzD0dkGf+WQL4q/kfnQ007UoNLjwU8SWBzUH0nbGmRAKBz8zH9/3iSbMgG2+PqYPSgNwWZMdIaYx59BXCTkTmcOgfrmOyx38P4Nv+/3Uy0Ozyv2E8pQbnF2akAfuZe3ug/NTzgvEUWM9gvekksh6K5WtsBQSoAXjnJJNd61o4Hj7zCUcaY9Zt3v9JA03jrWZ1iUZ6Qf0XTF9gQyVjIoMa6ejwvZ1HVkOCbwKpnSn8Y8ldvOibE3+XzdeOGmi+gWI/Fh/jEo30sqth43OTB9XGnQxqpGPj/Fg+ItbGmGcBORJ2bn7qDftecsvfHzZ+nfKgXzCesMYh5he2cJigw2MYES0wnrDGITL0Wy1XZJnFVsCTGjKhjUfIODKJwxPuUQ4aaEGlh+DpQlLwthz1fBzShGIy58lEGRA2JElkNXy5FUipyyGbxfK7oKz2llds7CSVrmFjKyWAf/m1L7Crx6mA/AT2EWU/nhOTNl1SAL/BTnyZh+yEiGZH6gBIh30K2Gv4N//9G3Y1ViR4IKKV782m9ELUkETg2TeljnY1ryWZQcCr33KoJ6HEDV7DJl0frc3Ak8EcdjU5dRyrQkuKSkxOfXl45nZN6QHsBLdukTv3kNlkDXvtPo3RGCuB/UJ+hfvTVg27yFM7Hj82CmPMmByFQ+SxFfCgNMbcC8gJ0ZAgIaJcqn7KpxAHyRSIWcEWEbk/tbpqjKmMMY/GmCu4GdlnANdjKTrUFdb3BvapwoXswOu+Tz4l7Pk8WamLFzRWbJBuYSfKPhQ81nN/NRVXOASWRlbDlRoycecFwk1SYnLbYtA+K7s1bFzIabslJ5pfs5xTVLCdDe6n6n2x3jfo9nn3yfZfENh08GyMuXZJWWJjfo1uVcRqAPfGmBvfqoWKE1lsBTyQSKnLEHaN5ouUoA8GmnblQl2oYQ3m2kchPvlXOO5ZfsMEveY22Ej/6XBo0vKaj/d85/vYyB71DfbqCexRQL3m2IgZkIHxTqkLFHfeJ5cStO9Bzzxk3UkV3WejdYfPnmUJe3M/TtVrPsDaV4DnY+tKslsxd5oo916uoV7zWMhiK+BADZnFtyUGCO+QUDXKfQPtuu3zWbqzABv75gX55vr4PXaEPpPrtasCte5phm4KqNc8JrLYCjggUaVujuFyv1MJIe9ZHBzeyBxk1AiUQWGMWRPRPezKeBlijDMidzwuSF81Y0xNRHf8+zrEGEp/JrpfwNsBjLA3IIPAk3EzzS5zlPFnyHCDel2dyRyOCdpOSQ3zKEljK9CTEp4OYKSSFb9KCJEw0Ct/NS4bx3hV0Tg+dxz6r9NvUXqS73fN8CBETnUqLC803qEN+O03cCWVENKMQbus7Ja64CPCzOGYsvF75jju2vE4ZbqksRXowcl9FKfgLe1zCWVi4NTyqsF3ES0uGH78csk9b3q/icPx5ZllwijnRSGQUpdCvuxBV3IJIU0DnTkcX0koceG4xMaqPc/ivw7jVg7HKMoQ1LA7U30JsZV7UJox6MTh+EpGjcujMbvnDofvL5pkDjL+Pv0WRRkeiYwtwZo0UfENcSg94PZTMy6k/wY341xKbipRlHOE75EyshreHKpmp3giuJK/T5C8ZUU5Q25hu9gnkfVwpulB1w7HpzJqKB05tJ2+7bVT/OaniqKEgYgyiQ01nGEmEcuORtNAlw7HpzJqKB24OxLa+PfA68dI3VVRlKAkECpoxBuxJGpHR8E3Bj31rgxToMZx47x9T18ybdiqjJiMiES2ZnO63kpCVg8KCSHNGPQP9F+0yogo1c0qrazhX5ilgDXO1Yn3lY7yZ9CdoNLUkFuckpLTpAogMxQLIvpbaFH8HjarIxOQNRhNA106ypgDePRV5Ay5h53wEsfjT3Y02WKMKRzXJP+AGmhpypG3vKpiK9CTJyIqfVPvGsW7Nhhm0bCWENIMcRSOMv4I+ajMaWlZKPmhYK/Xp8hL3633pcMYmUcdj5MQUSrdhl7xpoqtQE8SAEsJG9NSwjgkIvsM3g00b/stHWQkkO0A/k5jM8crET2GGCMkHPsqHA9f9DSeruOIfPkPyQbwQkQvGu8eBxMNR2YQ2rLNT6VDNJiuJITsLxK6VjdbSHtKjdY0Cb/0QESvE/SmfVaQ+xhP12uXIkCdXN6Mk/OfMwBv6k2PhjK2Ag7MuNGrN9z7dC0h6wilhJB9A732kLWUMp5slDb4HNDPMDFvmh+rXGfsFB2fTnic0nGcudSXH3g3zvO9lxNYb3oz0aLx50QZWwFHngQdtDsEDPdINRj5YKD58WftKCsBsOE98M7wBWgzzk223nTuM9ZQ8IxdOR7eJ9Th0nx2yxMbVmd4K3ubcW6Sw06yC5+xFC9+xFbAg41QPLqG3cRS+8pqoZAS1JYH7XOTJ7CedO+YI9/cjzhtnLdksBfraSLxTZ/FiU6hDk5HqjzGmbtOfBy+eEW32rsJ7ISg3nQcitgKeJBAbhNLiTCbWMQmwE8GmnfeFJ5yZ7Axx5NhD97W+QRbPOgB/VNgFrAeWd5bywHh8/rseHiK7guxvgsgGezEt+EMmuTQGzlLY05Eb7A3TdpzrBzqTQ8OPylXkdXwIRfcxLKC+315iEJKkNnmzxpj3l9kr0ayyEgNG/eqAPwD268rhTUGUmM8G2PeZ0Mi2qD/xpubth59LoWPTPOE7uQksBNR0lce06pfyzivkE3IL2Gv4Q/Y2tMZ7PVLpeQbY663fzheOwk+tJjiJ7ogGUo9CNH26tA6gRht3/+usLO16fDWznsFOowp9Z2rjTH/8xWyNTmt1eyMMRURfYPc6n6CsDdchWFSZ7xoJMu7PqItiei6QyeUO9gJVoqMf+aCMptohb7h+Y4Jt4JilryJpRKQta18l3rKWXtr0uBgLQ7PHN6huZ1K+yae8deOh6fo4NEFjK2FwLvvnNIf/h7WkdXwJYHNDEp8BTUWDX0RbQN4qljSLcafknOoBOeYuYf7zdEpqyNSgZi+rHz7zilerGMrIEAGoSd9gZ2GlVTIZctRA82zyh3GO9OeqvI2SgS2gXfN6rjDeJ+CStZPiYdPxtaYmPum925he7JyPNx1s9hBTpYb5VnlBuMz0pM0zls8Q0gpui9e3WJ8nlIB+51SIsL3dhFZDSnENsqx41A6HLqSGL9Jp3rQfCGvMJ5wx6SNcwOfOHHXUEdtjLnFeMIdK2PMzVTWDC6Ac/GiAaF4NNPXKV2FqHPSuWA/31A3kM8Z7EMF4PpMjLPvNnCgR60O9gpihqtq2IlVwxojgmOmVWQ1pEghV1SpRr9FwyBZZL06qrA3dg9rqKsQCh3hGdY4lwOPGxTPbeApeuTp8sR2jeEfawuc0cR6hkwl46cLM6laPT3aZQXxngHHllfGmMIYcwU7a9SiGn2mgL2578/4sdjHq+xVltQYU/HGhyEm2QrWa76ZaJnLi4C96CKyGpI8SO0s7pgNFWwPhldPQvb+rmANTCmgT5MVrGG+OTeveR/PbeCAQ03nxiR7A/lFxALWMF+p1zwZRr/RqycvgnVe7nHYvn0L6Xy0bvV2hU/IDLYbSI5+W5or2Bv7B4C1r7fMaTdpz8NaH1VcHpl48uoMG9hF33EarH0mMh5/ht21S3scXuPjtatc9WBd5j3Hl6JqTijsheUR9GhSDTXJcX2LhZC4wuPYBDKlCj6UEPDhQPmLCtaJrCXG2BsPgLCBbhkkxa5mQ9rylor/lWccvpgkbLAzHL5ZanB9FQ1fnAd8zSW2O4+JDzV6fOCKjc0yDZ1q4ziOtfvFoRaQoihnCBHldH7MBc/PI8sU70K0N461y6QGWlGUBg0jdC78JMFWeTRARydiuxw0xKEoyjQhohfYNYlzoYQNSdSR9ejE1i57ZXEoinK2hMjMikkGoU0sQ6IGWlGUT5iwPftiIdYZfCg0xKEoykFo18Q5iauJKKPfkUxDpNkpijJ9ztBI1wCuxhyP1hi0oiidaJQcLuNqIkYCoc7goVEDrSjKSc7QSIt1Bg+JGmhFUTrB1SyvMZ7a4r4syO4OHC0ag1YUpTds2JaYfly6hl00rCLr8QGNQSuK4gyXKI1RW1yaBLKdWERRA60oihON2uJTz5cuYitwENJaHIqieEJECdkaHj+HKa8hwgvJ1YwWhbRYkqIo0tA0DPWShDquhILUQCuKEgqyhnpORK+xrPAeP4noiUbqMe9DWs1OUZQhILsT8Stsdbx0wKFr2HZu33lRczKQbvVWFGVo6GNbvAzyBruAbb1WhOp2MgRqoBVFiQ7t2uLl/NIX/pngeKs1wLbL+we7tnlly/snyScDrSiKoowLzYNWFEUZKf8Hj9ExcYCOvnIAAAAASUVORK5CYII=" width="152" height="40" alt="Circle K">
- <span class="bl">CIRCLE K | CRM OPS STUDIO COMPLETE GUIDE</span>
+ <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCAxOTAgNDAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iTGFya3Nwb2tlIE1hcmtldCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48Y2lyY2xlIGN4PSIyMCIgY3k9IjIwIiByPSIxNSIvPjxwYXRoIGQ9Ik0yMCAxMHYyME0xMS4zIDE1bDE3LjQgMTBNMjguNyAxNUwxMS4zIDI1Ii8+PC9nPjx0ZXh0IHg9IjQ0IiB5PSIyMSIgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNzAwIj5MYXJrc3Bva2U8L3RleHQ+PHRleHQgeD0iNDUiIHk9IjM0IiBmaWxsPSIjZmZmIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAuNSIgbGV0dGVyLXNwYWNpbmc9IjQuMiI+TUFSS0VUPC90ZXh0Pjwvc3ZnPgo=" width="190" height="40" alt="Larkspoke Market">
+ <span class="bl">LARKSPOKE MARKET | CRM OPS STUDIO COMPLETE GUIDE</span>
 </div></header>
 
 <main class="wrap">
 <h1>CRM Ops Studio: the complete guide, step A to step Z</h1>
-<p class="lede">Every step of a Circle K CRM campaign from the brief to the results recap: choose the segment, name the campaign, tag the links, build the message, check it, send it, measure it and share what we learned. It also covers each screen of CRM Ops Studio.</p>
+<p class="lede">Every step of a Larkspoke Market CRM campaign from the brief to the results recap: choose the segment, name the campaign, tag the links, build the message, check it, send it, measure it and share what we learned. It also covers each screen of CRM Ops Studio.</p>
 
 <div class="ctrl" aria-label="Document control">
  <div><b>Region</b>Global: North America, Canada, Europe</div>
@@ -133,7 +133,7 @@ footer{margin:48px 0 32px;padding-top:14px;border-top:1px solid var(--ln);font-s
  <div class="card"><h3>Results we can trust</h3><p>Standard names, UTM parameters and segment codes mean every click and conversion is credited to the right campaign and audience.</p></div>
  <div class="card"><h3>Faster learning</h3><p>Results are reported the same way each time, so the next campaign starts from what worked.</p></div>
 </div>
-<p>Related document: <b>CIRCLE K | UTM AND SEGMENT CODE GUIDE</b> (CRM-TRK-01) explains UTM parameters and segment codes in more depth.</p>
+<p>Related document: <b>LARKSPOKE MARKET | UTM AND SEGMENT CODE GUIDE</b> (CRM-TRK-01) explains UTM parameters and segment codes in more depth.</p>
 
 <h2 id="prereq">2 Prerequisites</h2>
 <ul>
@@ -166,8 +166,8 @@ footer{margin:48px 0 32px;padding-top:14px;border-top:1px solid var(--ln);font-s
  <div class="scroll"><table class="stack">
   <thead><tr><th>Code</th><th>Audience</th><th>Selection rule</th><th>Status</th></tr></thead>
   <tbody>
-   <tr><td><code>IC-ACT</code></td><td>Active loyalty members</td><td>Visited in the last 30 days</td><td><b>Approved</b></td></tr>
-   <tr><td><code>IC-LAP90</code></td><td>Lapsed loyalty members</td><td>No visit in 90 days or more</td><td><b>Approved</b></td></tr>
+   <tr><td><code>LR-ACT</code></td><td>Active loyalty members</td><td>Visited in the last 30 days</td><td><b>Approved</b></td></tr>
+   <tr><td><code>LR-LAP90</code></td><td>Lapsed loyalty members</td><td>No visit in 90 days or more</td><td><b>Approved</b></td></tr>
    <tr><td><code>APP-NEW</code></td><td>New app users</td><td>Installed the app in the last 14 days</td><td><b>Approved</b></td></tr>
    <tr><td><code>FUEL-HV</code></td><td>High-value fuel customers</td><td>Top 20% of fuel spend, last 6 months</td><td><b>Approved</b></td></tr>
    <tr><td><code>AGE21-NIC</code></td><td>Age-verified nicotine buyers</td><td>21+ verified and opted in to nicotine offers (US)</td><td><b>Approved</b></td></tr>
@@ -187,19 +187,19 @@ footer{margin:48px 0 32px;padding-top:14px;border-top:1px solid var(--ln);font-s
 <li id="F"><span class="sl">F</span><div><h3>Build the campaign name</h3>
  <p>Fill in <b>Launch date</b>, <b>Market</b>, <b>Channel</b>, <b>Campaign type</b>, <b>Campaign name / descriptor</b>, <b>Segment code</b> and <b>Version</b>. Leave the separator as underscore and the case as "CODES upper, name lower". The builder removes spaces, accents and symbols for you.</p>
  <div class="name" aria-label="Campaign name parts">
-  <span>20261211<small>launch date</small></span><span>US<small>market</small></span><span>EML<small>channel</small></span><span>PROMO<small>type</small></span><span>weekend-savings<small>descriptor</small></span><span class="seg">IC-LAP90<small>segment code</small></span><span>v1<small>version</small></span>
+  <span>20261211<small>launch date</small></span><span>US<small>market</small></span><span>EML<small>channel</small></span><span>PROMO<small>type</small></span><span>weekend-savings<small>descriptor</small></span><span class="seg">LR-LAP90<small>segment code</small></span><span>v1<small>version</small></span>
  </div>
  <p>Green "Pass" notes under the name confirm the segment is approved and the name is clean. Use this exact name for the delivery in the email platform.</p></div></li>
 <li id="G"><span class="sl">G</span><div><h3>Keep the segment in utm_term</h3>
  <p>Leave <b>Put the segment code in utm_term and keep it out of utm_campaign</b> ticked. The builder then:</p>
- <ul><li>sets <code>utm_campaign</code> to the name without the segment, so one campaign stays one line in reports, and</li><li>sets <code>utm_term</code> to the segment code in lowercase, for example <code>ic-lap90</code>.</li></ul>
+ <ul><li>sets <code>utm_campaign</code> to the name without the segment, so one campaign stays one line in reports, and</li><li>sets <code>utm_term</code> to the segment code in lowercase, for example <code>lr-lap90</code>.</li></ul>
  <p>Untick it only if your region has agreed a different rule.</p></div></li>
 <li id="H"><span class="sl">H</span><div><h3>Enter the destination and UTM values</h3>
  <p>In the <b>UTM builder</b> card, paste the landing page in <b>Destination URL</b>. Set <code>utm_source</code> to <code>crm</code>. <code>utm_medium</code> follows the channel automatically (<code>email</code>, <code>sms</code>, <code>push</code>, <code>whatsapp</code>). Keep <b>Auto-clean values</b> and <b>Use generated campaign name</b> ticked.</p></div></li>
 <li id="I"><span class="sl">I</span><div><h3>Name each link with utm_content</h3>
  <p>Give each link its own <code>utm_content</code> that says where it sits: <code>hero_image</code>, <code>hero_cta</code>, <code>body_link</code>, <code>footer_social</code>. This tells you later which link was clicked.</p>
  <p>The result looks like this:</p>
- <div class="url"><span class="u0">https://www.circlek.com/inner-circle</span>?<span class="p p1">utm_source=crm</span>&amp;<span class="p p2">utm_medium=email</span>&amp;<span class="p p3">utm_campaign=20261211_us_eml_promo_weekend-savings_v1</span>&amp;<span class="p p4">utm_content=hero_cta</span>&amp;<span class="p p5">utm_term=ic-lap90</span></div></div></li>
+ <div class="url"><span class="u0">https://www.larkspoke.example/rewards</span>?<span class="p p1">utm_source=crm</span>&amp;<span class="p p2">utm_medium=email</span>&amp;<span class="p p3">utm_campaign=20261211_us_eml_promo_weekend-savings_v1</span>&amp;<span class="p p4">utm_content=hero_cta</span>&amp;<span class="p p5">utm_term=lr-lap90</span></div></div></li>
 <li id="J"><span class="sl">J</span><div><h3>Tag every link at once</h3>
  <p>Paste all destination URLs, one per line, into the <b>Bulk link tagger</b>. It applies the same UTM values to each line and replaces any old <code>utm_</code> values. Click <b>Copy all</b>. Change <code>utm_content</code> per link where needed.</p></div></li>
 <li id="K"><span class="sl">K</span><div><h3>Save and hand over</h3>
@@ -218,7 +218,7 @@ footer{margin:48px 0 32px;padding-top:14px;border-top:1px solid var(--ln);font-s
   <li><b>Subject:</b> 30–60 characters. Push title: up to 50.</li>
   <li><b>Preheader:</b> 40–90 characters, different from the subject.</li>
   <li><b>Personalization:</b> every personal token needs a fallback, for example "Hi <code>&lt;%= recipient.firstName || "there" %&gt;</code>".</li>
-  <li><b>SMS:</b> start with "Circle K:", include "Msg &amp; data rates may apply", HELP and STOP.</li>
+  <li><b>SMS:</b> start with "Larkspoke Market:", include "Msg &amp; data rates may apply", HELP and STOP.</li>
  </ul></div></li>
 <li id="N"><span class="sl">N</span><div><h3>Add the footer and legal text</h3>
  <ul>
@@ -230,7 +230,7 @@ footer{margin:48px 0 32px;padding-top:14px;border-top:1px solid var(--ln);font-s
  </ul>
  <p><span class="st s-val">NEEDS VALIDATION</span> Exact legal wording comes from the regional legal team.</p></div></li>
 <li id="O"><span class="sl">O</span><div><h3>Give every image real alt text</h3>
- <p>Describe what the image shows or says, for example "Save $1 on any tin this weekend". Placeholder text such as "Image Alt Text" counts as missing. Tracking pixels are ignored.</p></div></li>
+ <p>Describe what the image shows or says, for example "Save $2 on any tin this weekend". Placeholder text such as "Image Alt Text" counts as missing. Tracking pixels are ignored.</p></div></li>
 </ol>
 
 <!-- QA -->
@@ -307,8 +307,8 @@ footer{margin:48px 0 32px;padding-top:14px;border-top:1px solid var(--ln);font-s
   <thead><tr><th>Segment</th><th class="n">Delivered</th><th class="n">Clicks</th><th class="n">Activations</th><th class="n">Activation rate</th></tr></thead>
   <tbody>
    <tr><td>app-new</td><td class="n">20,000</td><td class="n">1,300</td><td class="n">300</td><td class="n">1.50%</td></tr>
-   <tr><td>ic-act</td><td class="n">120,000</td><td class="n">6,000</td><td class="n">1,080</td><td class="n">0.90%</td></tr>
-   <tr><td>ic-lap90</td><td class="n">80,000</td><td class="n">2,400</td><td class="n">252</td><td class="n">0.32%</td></tr>
+   <tr><td>lr-act</td><td class="n">120,000</td><td class="n">6,000</td><td class="n">1,080</td><td class="n">0.90%</td></tr>
+   <tr><td>lr-lap90</td><td class="n">80,000</td><td class="n">2,400</td><td class="n">252</td><td class="n">0.32%</td></tr>
   </tbody>
  </table></div></div></li>
 <li id="Y"><span class="sl">Y</span><div><h3>Write and share the recap</h3>
@@ -320,11 +320,11 @@ Finding: New app users activated the offer at 1.50%, five times the lapsed-membe
 
 Segment    Delivered  Clicks  Activations  Rate
 app-new       20,000   1,300          300  1.50%
-ic-act       120,000   6,000        1,080  0.90%
-ic-lap90      80,000   2,400          252  0.32%
+lr-act       120,000   6,000        1,080  0.90%
+lr-lap90      80,000   2,400          252  0.32%
 
 Best link: hero_cta (main button)
-Action: Build a welcome journey for app-new; test a stronger offer for ic-lap90.
+Action: Build a welcome journey for app-new; test a stronger offer for lr-lap90.
 (Example figures for illustration)</pre>
  <button class="btn" id="cp" type="button">Copy template</button> <span id="cpm" class="sample" role="status"></span>
  </div></div></li>
@@ -370,10 +370,9 @@ Action: Build a welcome journey for app-new; test a stronger offer for ic-lap90.
 <div class="scroll"><table class="stack">
  <thead><tr><th></th><th>North America (US)</th><th>Canada</th><th>Europe</th></tr></thead>
  <tbody>
-  <tr><td>Market code</td><td><code>US</code></td><td><code>CA</code>; French versions marked in the descriptor, e.g. <code>-fr</code></td><td>Country code, e.g. <code>NO</code>, <code>SE</code>, <code>DK</code>, <code>IE</code>, <code>PL</code></td></tr>
+  <tr><td>Market code</td><td><code>US</code></td><td><code>CA</code>; French versions marked in the descriptor, e.g. <code>-fr</code></td><td>Country code, e.g. <code>FR</code>, <code>DE</code>, <code>ES</code>, <code>IT</code></td></tr>
   <tr><td>Messaging rules</td><td>CAN-SPAM; SMS consent and STOP/HELP</td><td>CASL and provincial laws</td><td>GDPR, ePrivacy and national rules</td></tr>
   <tr><td>Date / currency</td><td>MM/DD/YYYY · USD</td><td>DD/MM/YYYY or local · CAD</td><td>DD/MM/YYYY · EUR or local</td></tr>
-  <tr><td>Banner</td><td>Circle K</td><td>Circle K; Couche-Tard in Quebec</td><td>Circle K; Ingo at some automated sites</td></tr>
   <tr><td>Measurement</td><td>US state privacy rules</td><td>PIPEDA and provincial rules</td><td>Analytics counts only visitors who accept analytics cookies</td></tr>
  </tbody>
 </table></div>
@@ -414,7 +413,7 @@ Action: Build a welcome journey for app-new; test a stronger offer for ic-lap90.
 </table></div>
 
 <footer>
- CIRCLE K | CRM OPS STUDIO COMPLETE GUIDE · Version 1.0 Draft · Not approved until brand, regional operations and legal sign-off. Colours follow the working documentation baseline (core red #CF2A0E, working colour) <span class="st s-val">NEEDS VALIDATION</span>. Logo: Circle K white logo file from the Circle K email asset library, used unaltered.
+ LARKSPOKE MARKET | CRM OPS STUDIO COMPLETE GUIDE · Version 1.0 Draft · Larkspoke Market is an invented brand; names, links, colours, logo and figures are sample data. Not approved until brand, regional operations and legal sign-off.
 </footer>
 </main>
 
